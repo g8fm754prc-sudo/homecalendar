@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>Home Calendar</title>
+  <title>Home Calendar</title>
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Home Calendar" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
       --bg-cream: #fdf7f4;
-      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-bg: rgba(255, 255, 255, 0.90);
       --pink-primary: #f67c9b;
       --pink-deep: #e86284;
       --pink-soft: #fff0f4;
@@ -27,9 +29,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -55,14 +55,14 @@
     #bgLayer.bg-dots {
       background-size: auto;
       background-image:
-        radial-gradient(circle at 8% 12%, rgba(246, 179, 195, 0.32) 0, rgba(246, 179, 195, 0.32) 22px, transparent 23px),
-        radial-gradient(circle at 92% 8%, rgba(243, 189, 81, 0.25) 0, rgba(243, 189, 81, 0.25) 18px, transparent 19px),
-        radial-gradient(circle at 18% 36%, rgba(169, 211, 197, 0.28) 0, rgba(169, 211, 197, 0.28) 26px, transparent 27px),
-        radial-gradient(circle at 86% 32%, rgba(190, 177, 224, 0.24) 0, rgba(190, 177, 224, 0.24) 24px, transparent 25px),
-        radial-gradient(circle at 4% 68%, rgba(243, 189, 81, 0.22) 0, rgba(243, 189, 81, 0.22) 20px, transparent 21px),
-        radial-gradient(circle at 95% 64%, rgba(246, 179, 195, 0.28) 0, rgba(246, 179, 195, 0.28) 28px, transparent 29px),
-        radial-gradient(circle at 12% 92%, rgba(190, 177, 224, 0.22) 0, rgba(190, 177, 224, 0.22) 22px, transparent 23px),
-        radial-gradient(circle at 88% 90%, rgba(169, 211, 197, 0.28) 0, rgba(169, 211, 197, 0.28) 20px, transparent 21px);
+        radial-gradient(circle at 8% 12%, rgba(246, 179, 195, 0.30) 0, rgba(246, 179, 195, 0.30) 22px, transparent 23px),
+        radial-gradient(circle at 92% 8%, rgba(243, 189, 81, 0.24) 0, rgba(243, 189, 81, 0.24) 18px, transparent 19px),
+        radial-gradient(circle at 18% 36%, rgba(169, 211, 197, 0.26) 0, rgba(169, 211, 197, 0.26) 26px, transparent 27px),
+        radial-gradient(circle at 86% 32%, rgba(190, 177, 224, 0.22) 0, rgba(190, 177, 224, 0.22) 24px, transparent 25px),
+        radial-gradient(circle at 4% 68%, rgba(243, 189, 81, 0.20) 0, rgba(243, 189, 81, 0.20) 20px, transparent 21px),
+        radial-gradient(circle at 95% 64%, rgba(246, 179, 195, 0.26) 0, rgba(246, 179, 195, 0.26) 28px, transparent 29px),
+        radial-gradient(circle at 12% 92%, rgba(190, 177, 224, 0.20) 0, rgba(190, 177, 224, 0.20) 22px, transparent 23px),
+        radial-gradient(circle at 88% 90%, rgba(169, 211, 197, 0.26) 0, rgba(169, 211, 197, 0.26) 20px, transparent 21px);
     }
 
     #bgOverlay {
@@ -70,13 +70,13 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: rgba(255, 253, 250, 0.12);
+      background: rgba(255, 253, 250, 0.14);
     }
 
     .watercolor-card {
       background: var(--card-bg);
       border: 1.5px solid #f4dde2;
-      box-shadow: 0 10px 28px -12px rgba(176, 120, 134, 0.22), 0 2px 6px rgba(176, 120, 134, 0.06);
+      box-shadow: 0 10px 28px -12px rgba(176, 120, 134, 0.20), 0 2px 6px rgba(176, 120, 134, 0.05);
       backdrop-filter: blur(8px);
     }
 
@@ -86,10 +86,7 @@
       color: #d95d7e;
       transition: all 0.16s ease;
     }
-    .btn-upload-primary:hover {
-      background: #ffe6ee;
-      transform: translateY(-1px);
-    }
+    .btn-upload-primary:hover { background: #ffe6ee; transform: translateY(-1px); }
 
     .btn-upload-soft {
       background: #fff8fa;
@@ -97,37 +94,24 @@
       color: #5b4846;
       transition: all 0.16s ease;
     }
-    .btn-upload-soft:hover {
-      background: #fff0f4;
-      border-color: #f3c4d0;
-      transform: translateY(-1px);
-    }
+    .btn-upload-soft:hover { background: #fff0f4; border-color: #f3c4d0; transform: translateY(-1px); }
 
     .btn-ai-gold {
       background: linear-gradient(180deg, #f8cc68 0%, #f1b642 100%);
       border: 1.5px solid #e19f2d;
       color: #3e2e18;
-      box-shadow: 0 4px 12px -4px rgba(225, 159, 45, 0.48);
+      box-shadow: 0 4px 12px -4px rgba(225, 159, 45, 0.45);
       transition: all 0.16s ease;
     }
-    .btn-ai-gold:hover {
-      filter: brightness(1.03);
-      transform: translateY(-1px);
-    }
-    .btn-ai-gold:active {
-      transform: translateY(0);
-    }
+    .btn-ai-gold:hover { filter: brightness(1.03); transform: translateY(-1px); }
 
     .btn-pink-save {
       background: linear-gradient(180deg, #f98aa6 0%, #f36c8f 100%);
       color: #ffffff;
-      box-shadow: 0 4px 12px -4px rgba(243, 108, 143, 0.5);
+      box-shadow: 0 4px 12px -4px rgba(243, 108, 143, 0.48);
       transition: all 0.16s ease;
     }
-    .btn-pink-save:hover {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
-    }
+    .btn-pink-save:hover { filter: brightness(1.04); transform: translateY(-1px); }
 
     .input-pill {
       background: #ffffff;
@@ -141,19 +125,10 @@
       box-shadow: 0 0 0 3px rgba(246, 124, 155, 0.16);
     }
 
-    .day-pill-scroll {
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-    .day-pill-scroll::-webkit-scrollbar {
-      display: none;
-    }
+    .day-pill-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+    .day-pill-scroll::-webkit-scrollbar { display: none; }
 
-    .title-tape {
-      position: relative;
-      display: inline-block;
-      z-index: 1;
-    }
+    .title-tape { position: relative; display: inline-block; z-index: 1; }
     .title-tape::before {
       content: "";
       position: absolute;
@@ -161,58 +136,41 @@
       right: 45%;
       top: 52%;
       height: 12px;
-      background: repeating-linear-gradient(
-        90deg,
-        rgba(249, 179, 198, 0.55) 0 10px,
-        rgba(247, 214, 138, 0.55) 10px 20px
-      );
+      background: repeating-linear-gradient(90deg, rgba(249, 179, 198, 0.55) 0 10px, rgba(247, 214, 138, 0.55) 10px 20px);
       border-radius: 3px;
       z-index: -1;
       transform: rotate(-1deg);
     }
 
     .cal-cell {
-      min-height: 70px;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      min-height: 76px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
     @media (min-width: 768px) {
-      .cal-cell {
-        min-height: 82px;
-      }
+      .cal-cell { min-height: 92px; }
     }
 
-    .modal-backdrop {
-      background: rgba(62, 48, 46, 0.42);
-      backdrop-filter: blur(4px);
-    }
+    .modal-backdrop { background: rgba(62, 48, 46, 0.42); backdrop-filter: blur(4px); }
 
-    .toast-enter {
-      animation: toastIn 0.25s ease-out;
-    }
+    .toast-enter { animation: toastIn 0.25s ease-out; }
     @keyframes toastIn {
       from { opacity: 0; transform: translate(-50%, 14px); }
       to { opacity: 1; transform: translate(-50%, 0); }
     }
 
-    .spin-slow {
-      animation: spin 1s linear infinite;
-    }
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    .spin-slow { animation: spin 1s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   </style>
 </head>
 <body class="antialiased">
-  <!-- Background Layer (supports user-uploaded custom photo, default Christmas border, or watercolor dots) -->
   <div id="bgLayer" class="bg-dots"></div>
   <div id="bgOverlay"></div>
 
   <!-- Top Bar -->
-  <header class="sticky top-0 z-30 bg-[#fffaf8]/85 backdrop-blur-md border-b border-[#f0dde2]">
-    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-30 bg-[#fffaf8]/88 backdrop-blur-md border-b border-[#f0dde2]">
+    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <button id="btnScrollTop" type="button" title="回到頂部" class="w-9 h-9 rounded-full border border-[#edd4da] bg-white flex items-center justify-center text-[#5b4846] hover:bg-[#fff0f4] transition shrink-0">
+        <button id="btnScrollTop" type="button" title="回到首頁" class="w-9 h-9 rounded-full border border-[#edd4da] bg-white flex items-center justify-center text-[#5b4846] hover:bg-[#fff0f4] transition shrink-0">
           <i data-lucide="home" class="w-4 h-4"></i>
         </button>
         <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">Home Calendar</h1>
@@ -221,9 +179,9 @@
       <div class="flex items-center gap-2 shrink-0">
         <button id="btnExportIcs" type="button" title="匯出至手機行事曆 (.ics)" class="h-9 px-3 rounded-full border border-[#edd4da] bg-white text-xs sm:text-sm font-medium text-[#5b4846] hover:bg-[#fff0f4] transition flex items-center gap-1.5">
           <i data-lucide="calendar-arrow-down" class="w-4 h-4 text-[#d95d7e]"></i>
-          <span class="hidden sm:inline">匯出行事曆</span>
+          <span class="hidden sm:inline">匯出</span>
         </button>
-        <button id="btnOpenSettings" type="button" title="設定成員名稱、背景圖與 AI 金鑰" class="w-9 h-9 rounded-full border border-[#edd4da] bg-white flex items-center justify-center text-[#5b4846] hover:bg-[#fff0f4] transition">
+        <button id="btnOpenSettings" type="button" title="設定" class="w-9 h-9 rounded-full border border-[#edd4da] bg-white flex items-center justify-center text-[#5b4846] hover:bg-[#fff0f4] transition">
           <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
       </div>
@@ -232,7 +190,7 @@
 
   <!-- Main Workspace -->
   <main class="max-w-4xl mx-auto px-4 py-4 pb-24 space-y-4">
-    <!-- 2-Icon View Switcher: Upload/Add vs Calendar/List -->
+    <!-- 2-Icon View Switcher -->
     <nav aria-label="主要功能切換" class="watercolor-card rounded-full p-1.5 grid grid-cols-2 gap-1.5 max-w-md mx-auto">
       <button id="tabBtnUpload" data-main-tab="upload" type="button" class="main-tab-btn py-2.5 px-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition">
         <i data-lucide="upload-cloud" class="w-4 h-4"></i>
@@ -245,247 +203,301 @@
       </button>
     </nav>
 
-    <div class="space-y-5">
-
-      <!-- TAB 1: Upload / AI Import + Manual Add -->
-      <section id="panelUpload" class="max-w-lg mx-auto space-y-5">
-        <div class="watercolor-card rounded-3xl p-5 space-y-4">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-[#b88f99]">ITINERARY</p>
-              <span id="aiModeBadge" class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-[#fff8e6] text-[#9a6b16] border border-[#f1d898]">
-                <i data-lucide="sparkles" class="w-3 h-3"></i>
-                本機智慧解析
-              </span>
-            </div>
-            <h2 class="title-tape text-xl font-extrabold text-[#3e302e]">把通知單丟進來</h2>
-            <p class="text-xs leading-relaxed text-[#7b6764]">
-              學校課程表、才藝班通知、校外教學單或截圖。照片、截圖或 PDF 一次丟好幾個，幫你依日期排進行事曆，標註時間與注意事項。
-            </p>
+    <!-- TAB 1: Upload / AI Import + Manual Add with Apple-style Recurrence -->
+    <section id="panelUpload" class="hidden max-w-lg mx-auto space-y-5">
+      <div class="watercolor-card rounded-3xl p-5 space-y-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-[#b88f99]">ITINERARY</p>
+            <span id="aiModeBadge" class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-[#fff8e6] text-[#9a6b16] border border-[#f1d898]">
+              <i data-lucide="sparkles" class="w-3 h-3"></i>
+              本機智慧解析
+            </span>
           </div>
+          <h2 class="title-tape text-xl font-extrabold text-[#3e302e]">把通知單丟進來</h2>
+          <p class="text-xs leading-relaxed text-[#7b6764]">
+            學校課程表、才藝班通知、校外教學單或截圖。上傳後可指定歸屬成員，讓 AI 依日期、時間與注意事項自動排入行事曆。
+          </p>
+        </div>
 
-          <!-- Hidden File Inputs -->
-          <input id="inputPhotos" type="file" accept="image/*" multiple class="hidden" />
-          <input id="inputFiles" type="file" accept=".pdf,.txt,.csv,.json,application/pdf,text/plain" multiple class="hidden" />
-          <input id="inputCamera" type="file" accept="image/*" capture="environment" class="hidden" />
+        <input id="inputPhotos" type="file" accept="image/*" multiple class="hidden" />
+        <input id="inputFiles" type="file" accept=".pdf,.txt,.csv,.json,application/pdf,text/plain" multiple class="hidden" />
+        <input id="inputCamera" type="file" accept="image/*" capture="environment" class="hidden" />
 
-          <!-- Upload Buttons -->
-          <div class="space-y-2.5">
-            <button id="btnPickPhotos" type="button" class="btn-upload-primary w-full py-3 px-4 rounded-full font-bold text-sm flex items-center justify-center gap-2">
-              <i data-lucide="image" class="w-4 h-4"></i>
-              <span>選照片或截圖</span>
-            </button>
-            <button id="btnPickFiles" type="button" class="btn-upload-soft w-full py-3 px-4 rounded-full font-semibold text-sm flex items-center justify-center gap-2">
-              <i data-lucide="file-text" class="w-4 h-4 text-[#6d5956]"></i>
-              <span>選 PDF 或檔案</span>
-            </button>
-            <button id="btnCamera" type="button" class="btn-upload-soft w-full py-3 px-4 rounded-full font-semibold text-sm flex items-center justify-center gap-2">
-              <i data-lucide="camera" class="w-4 h-4 text-[#6d5956]"></i>
-              <span>拍照</span>
+        <div class="space-y-2.5">
+          <button id="btnPickPhotos" type="button" class="btn-upload-primary w-full py-3 px-4 rounded-full font-bold text-sm flex items-center justify-center gap-2">
+            <i data-lucide="image" class="w-4 h-4"></i>
+            <span>選照片或截圖</span>
+          </button>
+          <button id="btnPickFiles" type="button" class="btn-upload-soft w-full py-3 px-4 rounded-full font-semibold text-sm flex items-center justify-center gap-2">
+            <i data-lucide="file-text" class="w-4 h-4 text-[#6d5956]"></i>
+            <span>選 PDF 或檔案</span>
+          </button>
+          <button id="btnCamera" type="button" class="btn-upload-soft w-full py-3 px-4 rounded-full font-semibold text-sm flex items-center justify-center gap-2">
+            <i data-lucide="camera" class="w-4 h-4 text-[#6d5956]"></i>
+            <span>拍照</span>
+          </button>
+        </div>
+
+        <div id="uploadQueueWrap" class="hidden space-y-2 pt-1">
+          <div class="flex items-center justify-between text-xs text-[#7b6764]">
+            <span id="uploadQueueCount" class="font-semibold">已加入 0 個檔案</span>
+            <button id="btnClearQueue" type="button" class="text-[#d95d7e] hover:underline">清除全部</button>
+          </div>
+          <div id="uploadQueueList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="pt-0.5">
+          <button id="btnTogglePaste" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-medium text-[#7b6764] hover:bg-[#fff4f7] transition flex items-center justify-between border border-dashed border-[#ebd1d7]">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="clipboard-paste" class="w-3.5 h-3.5 text-[#d95d7e]"></i>
+              也可以直接貼上 LINE / 學校通知文字
+            </span>
+            <i id="pasteChevron" data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+          </button>
+          <div id="pasteAreaWrap" class="hidden mt-2 space-y-2">
+            <div id="pasteMemberRow"></div>
+            <textarea id="pasteInput" rows="4" class="input-pill w-full rounded-2xl p-3 text-xs leading-relaxed resize-y" placeholder="貼上例如：&#10;2027/1/1到2027/1/31 每週二 16:00-17:30 英文課 注意：帶課本"></textarea>
+            <button id="btnLoadSampleText" type="button" class="text-[11px] font-semibold text-[#d95d7e] hover:underline flex items-center gap-1">
+              <i data-lucide="wand-2" class="w-3 h-3"></i>
+              代入通知單範例文字試試看
             </button>
           </div>
+        </div>
 
-          <!-- Queued Files Display -->
-          <div id="uploadQueueWrap" class="hidden space-y-2 pt-1">
-            <div class="flex items-center justify-between text-xs text-[#7b6764]">
-              <span id="uploadQueueCount" class="font-semibold">已加入 0 個檔案</span>
-              <button id="btnClearQueue" type="button" class="text-[#d95d7e] hover:underline">清除全部</button>
-            </div>
-            <div id="uploadQueueList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
-          </div>
+        <button id="btnOrganizeAi" type="button" class="btn-ai-gold w-full py-3 px-4 rounded-full font-bold text-sm flex items-center justify-center gap-2">
+          <i id="aiBtnIcon" data-lucide="sparkles" class="w-4 h-4"></i>
+          <span id="aiBtnLabel">整理成行程表</span>
+        </button>
 
-          <!-- Quick Paste Text Drawer -->
-          <div class="pt-0.5">
-            <button id="btnTogglePaste" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-medium text-[#7b6764] hover:bg-[#fff4f7] transition flex items-center justify-between border border-dashed border-[#ebd1d7]">
-              <span class="flex items-center gap-1.5">
-                <i data-lucide="clipboard-paste" class="w-3.5 h-3.5 text-[#d95d7e]"></i>
-                也可以直接貼上 LINE / 學校通知文字
-              </span>
-              <i id="pasteChevron" data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
-            </button>
-            <div id="pasteAreaWrap" class="hidden mt-2 space-y-2">
-              <textarea id="pasteInput" rows="4" class="input-pill w-full rounded-2xl p-3 text-xs leading-relaxed resize-y" placeholder="貼上例如：&#10;12/1-12/5 08:00 國小冬季泳訓營 地點：中壢運動中心 注意：帶泳帽、毛巾、換洗衣物&#10;12/4 16:30 幼兒園聖誕彩排 注意：穿紅色上衣"></textarea>
-              <button id="btnLoadSampleText" type="button" class="text-[11px] font-semibold text-[#d95d7e] hover:underline flex items-center gap-1">
-                <i data-lucide="wand-2" class="w-3 h-3"></i>
-                代入學校通知單範例文字試試看
-              </button>
-            </div>
-          </div>
+        <div id="aiStatusBox" class="hidden rounded-2xl p-3 text-xs leading-relaxed border"></div>
 
-          <!-- Primary AI Action Button -->
-          <button id="btnOrganizeAi" type="button" class="btn-ai-gold w-full py-3 px-4 rounded-full font-bold text-sm flex items-center justify-center gap-2">
-            <i id="aiBtnIcon" data-lucide="sparkles" class="w-4 h-4"></i>
-            <span id="aiBtnLabel">整理成行程表</span>
+        <!-- Manual Add Form (with Apple Calendar-style Recurrence!) -->
+        <div class="border-t border-[#f3e2e6] pt-3">
+          <button id="btnToggleManual" type="button" class="w-full py-2.5 px-4 rounded-full bg-[#fff5f7] border border-[#f2dbe1] text-xs font-bold text-[#5b4846] hover:bg-[#ffecf1] transition flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4 text-[#d95d7e]"></i>
+              手動新增行程（支援每週重複）
+            </span>
+            <i id="manualChevron" data-lucide="chevron-up" class="w-3.5 h-3.5 text-[#9b8280]"></i>
           </button>
 
-          <!-- Status / Notice Feedback Area -->
-          <div id="aiStatusBox" class="hidden rounded-2xl p-3 text-xs leading-relaxed border"></div>
-
-          <div class="border-t border-[#f3e2e6] pt-3">
-            <!-- Manual Add Accordion -->
-            <button id="btnToggleManual" type="button" class="w-full py-2.5 px-4 rounded-full bg-[#fff5f7] border border-[#f2dbe1] text-xs font-bold text-[#5b4846] hover:bg-[#ffecf1] transition flex items-center justify-between">
-              <span class="flex items-center gap-1.5">
-                <i data-lucide="plus" class="w-4 h-4 text-[#d95d7e]"></i>
-                手動新增單筆或區間行程
-              </span>
-              <i id="manualChevron" data-lucide="chevron-up" class="w-3.5 h-3.5 text-[#9b8280]"></i>
-            </button>
-
-            <form id="manualForm" class="mt-3 space-y-2.5">
-              <!-- Dynamic Member Selection Pills + Quick Add -->
-              <div class="space-y-1.5">
-                <div class="flex flex-wrap items-center gap-1.5" id="formKidPills"></div>
-                <div id="inlineAddMemberWrap" class="hidden flex items-center gap-1.5 pt-0.5">
-                  <input id="inlineMemberName" type="text" maxlength="12" placeholder="輸入新稱呼（例如：哥哥、Mia）" class="input-pill flex-1 rounded-full px-3 py-1.5 text-xs" />
-                  <button id="btnConfirmInlineMember" type="button" class="px-3 py-1.5 rounded-full bg-[#f67c9b] text-white text-xs font-bold shrink-0">加入</button>
-                  <button id="btnCancelInlineMember" type="button" class="px-2 py-1.5 rounded-full text-xs text-[#826f6c] shrink-0">取消</button>
-                </div>
+          <form id="manualForm" class="mt-3 space-y-2.5">
+            <!-- Member Pills -->
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5" id="formKidPills"></div>
+              <div id="inlineAddMemberWrap" class="hidden flex items-center gap-1.5 pt-0.5">
+                <input id="inlineMemberName" type="text" maxlength="12" placeholder="輸入新稱呼（例如：Lena、Mars）" class="input-pill flex-1 rounded-full px-3 py-1.5 text-xs" />
+                <button id="btnConfirmInlineMember" type="button" class="px-3 py-1.5 rounded-full bg-[#f67c9b] text-white text-xs font-bold shrink-0">加入</button>
+                <button id="btnCancelInlineMember" type="button" class="px-2 py-1.5 rounded-full text-xs text-[#826f6c] shrink-0">取消</button>
               </div>
+            </div>
 
-              <!-- Date & Multi-day Range -->
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label for="inputStartDate" class="block text-[11px] font-medium text-[#826f6c] mb-1 pl-1">開始日期</label>
-                  <input id="inputStartDate" type="date" required class="input-pill w-full rounded-full px-3 py-2 text-xs" />
-                </div>
-                <div>
-                  <label for="inputEndDate" class="block text-[11px] font-medium text-[#826f6c] mb-1 pl-1">結束日期（選填）</label>
-                  <input id="inputEndDate" type="date" class="input-pill w-full rounded-full px-3 py-2 text-xs" />
-                </div>
-              </div>
-
-              <!-- Start Time & End Time -->
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label for="inputTime" class="block text-[11px] font-medium text-[#826f6c] mb-1 pl-1">開始時間</label>
-                  <input id="inputTime" type="time" value="08:30" class="input-pill w-full rounded-full px-3 py-2 text-xs" />
-                </div>
-                <div>
-                  <label for="inputEndTime" class="block text-[11px] font-medium text-[#826f6c] mb-1 pl-1">結束時間（選填）</label>
-                  <input id="inputEndTime" type="time" class="input-pill w-full rounded-full px-3 py-2 text-xs" />
-                </div>
-              </div>
-
-              <!-- Title -->
+            <!-- Date Range -->
+            <div class="grid grid-cols-2 gap-2">
               <div>
-                <label for="inputTitle" class="block text-[11px] font-medium text-[#826f6c] mb-1 pl-1">行程標題</label>
-                <input id="inputTitle" type="text" required placeholder="例如：學校游泳課" class="input-pill w-full rounded-full px-3.5 py-2 text-xs" />
+                <label for="inputStartDate" class="block text-[11px] font-medium text-[#826f6c] mb-1 pl-1">開始日期</label>
+                <input id="inputStartDate" type="date" required class="input-pill w-full rounded-full px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label for="inputEndDate" class="block text-[11px] font-medium text-[#826f6c] mb-1 pl-1">連續結束日（選填）</label>
+                <input id="inputEndDate" type="date" class="input-pill w-full rounded-full px-3 py-2 text-xs" />
+              </div>
+            </div>
+
+            <!-- Apple Calendar-style Recurrence Controls -->
+            <div class="rounded-2xl bg-[#fff8fa] border border-[#f2dce2] p-3 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="inputRepeat" class="text-xs font-bold text-[#5b4846] flex items-center gap-1.5">
+                  <i data-lucide="repeat" class="w-3.5 h-3.5 text-[#d95d7e]"></i>
+                  重複
+                </label>
+                <select id="inputRepeat" class="input-pill rounded-full px-3 py-1.5 text-xs font-semibold bg-white min-w-[130px]">
+                  <option value="none">不重複</option>
+                  <option value="daily">每天</option>
+                  <option value="weekly">每週</option>
+                  <option value="biweekly">每兩週</option>
+                  <option value="monthly">每月</option>
+                </select>
               </div>
 
-              <!-- Location -->
-              <input id="inputLocation" type="text" placeholder="地點（選填，可點開地圖）" class="input-pill w-full rounded-full px-3.5 py-2.5 text-xs" />
+              <div id="repeatOptionsWrap" class="hidden space-y-2.5 pt-1 border-t border-[#f3e1e6]">
+                <div id="repeatWeekdaysWrap" class="hidden space-y-1">
+                  <span class="block text-[11px] font-medium text-[#826f6c]">重複星期</span>
+                  <div id="repeatWeekdayPills" class="grid grid-cols-7 gap-1"></div>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <label for="inputRepeatUntil" class="text-[11px] font-semibold text-[#5b4846] shrink-0">結束重複日期</label>
+                  <input id="inputRepeatUntil" type="date" class="input-pill rounded-full px-3 py-1.5 text-xs bg-white" />
+                </div>
+                <p id="repeatPreviewText" class="text-[11px] font-semibold text-[#d95d7e]"></p>
+              </div>
+            </div>
 
-              <!-- Notes / Precautions -->
-              <textarea id="inputNotes" rows="3" placeholder="備註 / 攜帶物品 / 注意事項（選填）" class="input-pill w-full rounded-2xl px-3.5 py-2.5 text-xs resize-none"></textarea>
+            <!-- Start Time & End Time -->
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inputTime" class="block text-[11px] font-medium text-[#826f6c] mb-1 pl-1">開始時間</label>
+                <input id="inputTime" type="time" value="08:30" class="input-pill w-full rounded-full px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label for="inputEndTime" class="block text-[11px] font-medium text-[#826f6c] mb-1 pl-1">結束時間（選填）</label>
+                <input id="inputEndTime" type="time" class="input-pill w-full rounded-full px-3 py-2 text-xs" />
+              </div>
+            </div>
 
-              <button type="submit" class="btn-pink-save w-full py-2.5 px-4 rounded-full font-bold text-sm flex items-center justify-center gap-1.5">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                儲存這筆行程
+            <div>
+              <label for="inputTitle" class="block text-[11px] font-medium text-[#826f6c] mb-1 pl-1">行程標題</label>
+              <input id="inputTitle" type="text" required placeholder="例如：鋼琴課、足球訓練" class="input-pill w-full rounded-full px-3.5 py-2 text-xs" />
+            </div>
+
+            <input id="inputLocation" type="text" placeholder="地點（選填，可點開地圖）" class="input-pill w-full rounded-full px-3.5 py-2.5 text-xs" />
+
+            <textarea id="inputNotes" rows="3" placeholder="備註 / 攜帶物品 / 注意事項（每項可換行輸入）" class="input-pill w-full rounded-2xl px-3.5 py-2.5 text-xs resize-y"></textarea>
+
+            <button type="submit" class="btn-pink-save w-full py-2.5 px-4 rounded-full font-bold text-sm flex items-center justify-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              儲存這筆行程
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Calendar + Active Schedule + Archived (Completed / Expired) -->
+    <section id="panelSchedule" class="space-y-4">
+      <!-- Plan Header + Clean Controls + Persistent Display Layer Bar -->
+      <div class="watercolor-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 id="planTitleText" class="text-lg sm:text-xl font-extrabold text-[#3e302e] truncate">家庭行事曆</h2>
+              <button id="btnEditPlanTitle" type="button" title="修改標題與設定" class="text-[#a38b87] hover:text-[#d95d7e] transition">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
               </button>
-            </form>
+            </div>
+            <p id="planStatsText" class="text-xs text-[#826f6c] mt-0.5">載入中...</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnToggleDisplayMenu" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#fff5f7] text-[#5b4846] border border-[#edd4da] hover:bg-[#ffe7ee] transition flex items-center gap-1.5">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-[#d95d7e]"></i>
+              顯示設定
+            </button>
+            <button id="btnClearAll" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-[#6d5956] border border-[#edd4da] hover:bg-[#ffe7ee] hover:text-[#c94a6d] transition">
+              清空
+            </button>
           </div>
         </div>
-      </section>
 
-      <!-- TAB 2: Schedule Header + Day Pills + Calendar View + Timeline List -->
-      <section id="panelSchedule" class="hidden space-y-4">
-        <!-- Plan Header & Member Filters -->
-        <div class="watercolor-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <!-- Collapsible Display Layer Toggles (persisted in localStorage!) -->
+        <div id="displayMenuBar" class="hidden rounded-2xl bg-[#fff8fa] border border-[#f2dce2] p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-[#7b6764]">自訂顯示資訊（會自動記住你的選擇）</span>
+          </div>
+          <div id="displayToggleChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Member Filter Bar + View Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <div id="filterKidBar" class="flex flex-wrap items-center gap-1.5"></div>
+          <div class="inline-flex p-1 rounded-full bg-[#faedf0] border border-[#f0d8de]">
+            <button data-view="both" type="button" class="view-tab px-3 py-1 rounded-full text-xs font-bold transition">總覽</button>
+            <button data-view="calendar" type="button" class="view-tab px-3 py-1 rounded-full text-xs font-bold transition">日曆</button>
+            <button data-view="list" type="button" class="view-tab px-3 py-1 rounded-full text-xs font-bold transition">清單</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Day Pills (Active upcoming dates only) -->
+        <div id="dayPillsWrap" class="flex items-center gap-2 overflow-x-auto day-pill-scroll pt-0.5 pb-0.5"></div>
+      </div>
+
+      <!-- Monthly Calendar Card -->
+      <div id="calendarSection" class="watercolor-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="btnPrevMonth" type="button" class="w-8 h-8 rounded-full border border-[#edd4da] bg-white flex items-center justify-center text-[#5b4846] hover:bg-[#fff0f4] transition">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <h3 id="calendarMonthTitle" class="text-base font-extrabold text-[#3e302e] min-w-[110px] text-center">2026年 12月</h3>
+            <button id="btnNextMonth" type="button" class="w-8 h-8 rounded-full border border-[#edd4da] bg-white flex items-center justify-center text-[#5b4846] hover:bg-[#fff0f4] transition">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <button id="btnGoToday" type="button" class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#edd4da] text-[#6d5956] hover:bg-[#fff0f4] transition">
+            回到今天
+          </button>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#9c8480] pb-1">
+          <div class="text-[#d95d7e]">日</div>
+          <div>一</div>
+          <div>二</div>
+          <div>三</div>
+          <div>四</div>
+          <div>五</div>
+          <div class="text-[#5b9bd5]">六</div>
+        </div>
+
+        <div id="calendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
+
+        <div id="calendarLegend" class="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-[#7b6764]"></div>
+      </div>
+
+      <!-- Active Upcoming Itinerary List (excludes completed & expired!) -->
+      <div id="listSection" class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2">
+            <h3 class="text-base font-extrabold text-[#3e302e]">待辦／即將到來</h3>
+            <span id="selectedDateChip" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#f67c9b] text-white"></span>
+          </div>
+          <button id="btnShowAllDates" type="button" class="hidden text-xs font-semibold text-[#d95d7e] hover:underline">
+            顯示全部日期
+          </button>
+        </div>
+        <div id="itineraryList" class="space-y-3"></div>
+      </div>
+
+      <!-- Separate Archived Zone: Completed & Expired -->
+      <div id="archiveSection" class="watercolor-card rounded-3xl overflow-hidden">
+        <button id="btnToggleArchive" type="button" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 bg-[#fbf7f6] hover:bg-[#f6efee] transition">
+          <div class="flex items-center gap-2">
+            <i data-lucide="archive" class="w-4 h-4 text-[#8c7774]"></i>
+            <span class="text-sm font-extrabold text-[#5b4846]">已完成 / 已過期</span>
+            <span id="archiveCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#efe4e2] text-[#7b6764]">0</span>
+          </div>
+          <i id="archiveChevron" data-lucide="chevron-down" class="w-4 h-4 text-[#8c7774] transition-transform"></i>
+        </button>
+
+        <div id="archiveBody" class="hidden border-t border-[#efe2e0] p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <h2 id="planTitleText" class="text-lg sm:text-xl font-extrabold text-[#3e302e] truncate">12 月家庭課程表</h2>
-                <button id="btnEditPlanTitle" type="button" title="修改標題與設定" class="text-[#a38b87] hover:text-[#d95d7e] transition">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-              <p id="planStatsText" class="text-xs text-[#826f6c] mt-0.5">載入中...</p>
+            <div class="inline-flex p-1 rounded-full bg-[#f4ebea]">
+              <button data-archive-tab="done" type="button" class="archive-tab px-3 py-1 rounded-full text-xs font-bold transition">已完成 (0)</button>
+              <button data-archive-tab="expired" type="button" class="archive-tab px-3 py-1 rounded-full text-xs font-bold transition">已過期 (0)</button>
             </div>
-            <div class="flex items-center gap-2">
-              <button id="btnClearAll" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#fff5f7] text-[#6d5956] border border-[#edd4da] hover:bg-[#ffe7ee] hover:text-[#c94a6d] transition">
-                清空重排
-              </button>
-            </div>
+            <button id="btnClearArchiveTab" type="button" class="text-[11px] font-semibold text-[#c94a6d] hover:underline">清除此區</button>
           </div>
-
-          <!-- Dynamic Member Filter Bar + View Switcher -->
-          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-            <div id="filterKidBar" class="flex flex-wrap items-center gap-1.5"></div>
-            <div class="inline-flex p-1 rounded-full bg-[#faedf0] border border-[#f0d8de]">
-              <button data-view="both" type="button" class="view-tab px-3 py-1 rounded-full text-xs font-bold transition">總覽</button>
-              <button data-view="calendar" type="button" class="view-tab px-3 py-1 rounded-full text-xs font-bold transition">日曆</button>
-              <button data-view="list" type="button" class="view-tab px-3 py-1 rounded-full text-xs font-bold transition">清單</button>
-            </div>
-          </div>
-
-          <!-- Horizontal Day Pills -->
-          <div id="dayPillsWrap" class="flex items-center gap-2 overflow-x-auto day-pill-scroll pt-1 pb-0.5"></div>
+          <div id="archiveList" class="space-y-2.5"></div>
         </div>
-
-        <!-- Monthly Calendar Card -->
-        <div id="calendarSection" class="watercolor-card rounded-3xl p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <button id="btnPrevMonth" type="button" class="w-8 h-8 rounded-full border border-[#edd4da] bg-white flex items-center justify-center text-[#5b4846] hover:bg-[#fff0f4] transition">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-              </button>
-              <h3 id="calendarMonthTitle" class="text-base font-extrabold text-[#3e302e] min-w-[110px] text-center">2026年 12月</h3>
-              <button id="btnNextMonth" type="button" class="w-8 h-8 rounded-full border border-[#edd4da] bg-white flex items-center justify-center text-[#5b4846] hover:bg-[#fff0f4] transition">
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </button>
-            </div>
-            <button id="btnGoToday" type="button" class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#edd4da] text-[#6d5956] hover:bg-[#fff0f4] transition">
-              回到 12/17
-            </button>
-          </div>
-
-          <!-- Weekday Headers -->
-          <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#9c8480] pb-1">
-            <div class="text-[#d95d7e]">日</div>
-            <div>一</div>
-            <div>二</div>
-            <div>三</div>
-            <div>四</div>
-            <div>五</div>
-            <div class="text-[#5b9bd5]">六</div>
-          </div>
-
-          <!-- Calendar Grid -->
-          <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
-
-          <!-- Legend -->
-          <div id="calendarLegend" class="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-[#7b6764]"></div>
-        </div>
-
-        <!-- Chronological Date-Sorted Itinerary List -->
-        <div id="listSection" class="space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-            <div class="flex items-center gap-2">
-              <h3 class="text-base font-extrabold text-[#3e302e]">行程清單</h3>
-              <span id="selectedDateChip" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#f67c9b] text-white"></span>
-            </div>
-            <button id="btnShowAllDates" type="button" class="hidden text-xs font-semibold text-[#d95d7e] hover:underline">
-              顯示全部日期
-            </button>
-          </div>
-          <div id="itineraryList" class="space-y-3"></div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Day Detail Modal (opens when tapping a day in Calendar mode) -->
+  <!-- Day Detail Modal -->
   <div id="dayDetailModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-end sm:items-center justify-center p-3 sm:p-4">
-    <div class="watercolor-card rounded-3xl w-full max-w-md max-h-[82vh] flex flex-col bg-white overflow-hidden">
-      <div class="px-5 py-4 bg-[#fff6f8] border-b border-[#f2dfe4] flex items-center justify-between gap-2 shrink-0">
-        <div>
-          <h3 id="dayDetailTitle" class="text-base font-extrabold text-[#3e302e]">日期行程</h3>
-          <p id="dayDetailSub" class="text-[11px] text-[#826f6c] mt-0.5"></p>
+    <div class="watercolor-card rounded-3xl w-full max-w-md max-h-[85vh] flex flex-col bg-white overflow-hidden">
+      <div class="px-5 py-4 bg-[#fff6f8] border-b border-[#f2dfe4] flex items-start justify-between gap-2 shrink-0">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 id="dayDetailTitle" class="text-base font-extrabold text-[#3e302e]">日期行程</h3>
+            <span id="dayDetailHoliday" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ffe4e8] text-[#c73c58]"></span>
+          </div>
+          <p id="dayDetailLunar" class="text-[11px] text-[#7b6764]"></p>
         </div>
-        <button id="btnCloseDayDetail" type="button" class="w-8 h-8 rounded-full bg-white border border-[#eed4da] text-[#826f6c] flex items-center justify-center hover:text-[#3e302e]">
+        <button id="btnCloseDayDetail" type="button" class="w-8 h-8 rounded-full bg-white border border-[#eed4da] text-[#826f6c] flex items-center justify-center hover:text-[#3e302e] shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
+      <div id="dayDetailMeta" class="hidden px-5 py-2.5 bg-[#fffcf4] border-b border-[#f2e5c5] text-xs text-[#6e531d] space-y-1.5 shrink-0"></div>
       <div id="dayDetailBody" class="flex-1 overflow-y-auto divide-y divide-[#f5e7ea]"></div>
       <div class="px-5 py-3 bg-[#fffaf8] border-t border-[#f2dfe4] flex items-center justify-between gap-2 shrink-0">
         <button id="btnAddOnThisDay" type="button" class="px-4 py-2 rounded-full text-xs font-bold bg-[#fff0f4] border border-[#f4a4ba] text-[#d95d7e] hover:bg-[#ffe3eb] flex items-center gap-1.5">
@@ -533,7 +545,7 @@
         </div>
         <div>
           <label for="editNotes" class="block text-[11px] text-[#826f6c] mb-1 pl-1">備註 / 注意事項</label>
-          <textarea id="editNotes" rows="4" class="input-pill w-full rounded-2xl px-3.5 py-2 text-xs resize-none"></textarea>
+          <textarea id="editNotes" rows="4" class="input-pill w-full rounded-2xl px-3.5 py-2 text-xs resize-y"></textarea>
         </div>
         <div class="flex items-center justify-end gap-2 pt-1">
           <button id="btnDeleteFromEdit" type="button" class="mr-auto px-3.5 py-2 rounded-full text-xs font-semibold text-[#d94a6a] bg-[#fff0f4] hover:bg-[#ffe1e9]">刪除</button>
@@ -544,7 +556,7 @@
     </div>
   </div>
 
-  <!-- Settings Modal (Members Manager + Background Photo Upload + API Key) -->
+  <!-- Settings Modal -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="watercolor-card rounded-3xl w-full max-w-md p-5 space-y-4 bg-white max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -555,7 +567,6 @@
       </div>
 
       <div class="space-y-4">
-        <!-- Plan Title -->
         <div>
           <label for="setPlanTitle" class="block text-xs font-bold text-[#5b4846] mb-1">行事曆副標題</label>
           <input id="setPlanTitle" type="text" class="input-pill w-full rounded-full px-3.5 py-2 text-xs" />
@@ -566,7 +577,7 @@
           <div class="flex items-center justify-between">
             <label class="text-xs font-bold text-[#5b4846] flex items-center gap-1.5">
               <i data-lucide="image-plus" class="w-3.5 h-3.5 text-[#d95d7e]"></i>
-              背景圖片（想換就換）
+              背景圖片（獨立安全儲存）
             </label>
             <span id="bgModeLabel" class="text-[10px] text-[#826f6c]">水彩圓點</span>
           </div>
@@ -583,7 +594,7 @@
           </div>
         </div>
 
-        <!-- Free-form Members Manager -->
+        <!-- Members Manager -->
         <div class="border-t border-[#f3e2e6] pt-3 space-y-2.5">
           <div class="flex items-center justify-between">
             <label class="text-xs font-bold text-[#5b4846] flex items-center gap-1.5">
@@ -592,17 +603,15 @@
             </label>
             <span class="text-[10px] text-[#826f6c]">可自由新增、改名、刪除</span>
           </div>
-
           <div id="settingsMembersList" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
-
           <div class="flex items-center gap-1.5 pt-1">
-            <input id="newMemberName" type="text" maxlength="12" placeholder="輸入新名稱（如：姐姐、弟弟、全家）" class="input-pill flex-1 rounded-full px-3 py-2 text-xs" />
-            <input id="newMemberColor" type="color" value="#F26D8F" title="選擇代表色" class="w-9 h-9 rounded-full border border-[#eed4da] bg-white p-0.5 cursor-pointer shrink-0" />
+            <input id="newMemberName" type="text" maxlength="12" placeholder="輸入新名稱（如：Lena、Mars）" class="input-pill flex-1 rounded-full px-3 py-2 text-xs" />
+            <input id="newMemberColor" type="color" value="#F26D8F" class="w-9 h-9 rounded-full border border-[#eed4da] bg-white p-0.5 cursor-pointer shrink-0" />
             <button id="btnAddMember" type="button" class="px-3.5 py-2 rounded-full bg-[#f67c9b] text-white text-xs font-bold hover:bg-[#e86284] shrink-0">新增</button>
           </div>
         </div>
 
-        <!-- Optional Gemini API Key -->
+        <!-- Gemini API Key -->
         <div class="border-t border-[#f3e2e6] pt-3 space-y-2">
           <div class="flex items-center justify-between">
             <label for="setApiKey" class="text-xs font-bold text-[#5b4846] flex items-center gap-1.5">
@@ -612,9 +621,6 @@
             <span class="text-[10px] text-[#826f6c]">僅存於這台裝置</span>
           </div>
           <input id="setApiKey" type="password" placeholder="AIza...（填入後可直接辨識照片與 PDF）" class="input-pill w-full rounded-full px-3.5 py-2 text-xs font-mono" />
-          <p class="text-[11px] leading-relaxed text-[#7b6764]">
-            未填入時，仍可使用「貼上文字智慧解析」與「範例通知單」直接排程。填入後，上傳照片、拍照或 PDF 就會自動呼叫 AI 辨識內容並排入行事曆。
-          </p>
         </div>
 
         <!-- Backup / Restore -->
@@ -645,8 +651,8 @@
         <i data-lucide="trash-2" class="w-5 h-5"></i>
       </div>
       <div class="space-y-1">
-        <h3 class="text-base font-extrabold text-[#3e302e]">確定要清空所有行程嗎？</h3>
-        <p class="text-xs text-[#7b6764]">清空後可以重新上傳通知單或手動新增行程。</p>
+        <h3 id="confirmModalTitle" class="text-base font-extrabold text-[#3e302e]">確定要清空所有行程嗎？</h3>
+        <p id="confirmModalSub" class="text-xs text-[#7b6764]">清空後可以重新上傳通知單或手動新增行程。</p>
       </div>
       <div class="flex items-center justify-center gap-2">
         <button id="btnCancelClear" type="button" class="px-5 py-2 rounded-full text-xs font-semibold bg-[#f6f1f0] text-[#6d5956]">取消</button>
@@ -655,129 +661,285 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#3e302e] text-white text-xs font-semibold shadow-lg toast-enter max-w-[90vw] text-center"></div>
 
   <script>
     (function () {
       const STORAGE_KEY = "home_calendar_app_v3";
-      const TODAY_STR = "2026-12-17";
+      const BG_STORAGE_KEY = "home_calendar_bg_v1";
+      const _now = new Date();
+      const TODAY_STR = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, "0")}-${String(_now.getDate()).padStart(2, "0")}`;
       const COLOR_PALETTE = ["#F26D8F", "#4D8EC8", "#4FA68C", "#E89B3C", "#9B72CF", "#E4735D", "#5BA8A0", "#7D8FA3"];
+      const WEEKDAY_SHORT = ["日", "一", "二", "三", "四", "五", "六"];
 
-      const DEFAULT_MEMBERS = [];
+      // Official 2026 & 2027 Taiwan DGPA (行政院人事行政總處) Public Holidays
+      const TW_HOLIDAYS = {
+        // 2026 (115年)
+        "2026-01-01": { name: "元旦", off: true },
+        "2026-02-15": { name: "小年夜", off: true },
+        "2026-02-16": { name: "除夕", off: true },
+        "2026-02-17": { name: "春節初一", off: true },
+        "2026-02-18": { name: "春節初二", off: true },
+        "2026-02-19": { name: "春節初三", off: true },
+        "2026-02-20": { name: "春節補假", off: true },
+        "2026-02-27": { name: "228補假", off: true },
+        "2026-02-28": { name: "和平紀念日", off: true },
+        "2026-04-03": { name: "兒童節補假", off: true },
+        "2026-04-04": { name: "兒童節", off: true },
+        "2026-04-05": { name: "清明節", off: true },
+        "2026-04-06": { name: "清明節補假", off: true },
+        "2026-05-01": { name: "勞動節", off: true },
+        "2026-06-19": { name: "端午節", off: true },
+        "2026-09-25": { name: "中秋節", off: true },
+        "2026-09-28": { name: "教師節", off: true },
+        "2026-10-09": { name: "國慶日補假", off: true },
+        "2026-10-10": { name: "國慶日", off: true },
+        "2026-10-25": { name: "臺灣光復節", off: true },
+        "2026-10-26": { name: "光復節補假", off: true },
+        "2026-12-25": { name: "行憲紀念日", off: true },
+        // 2027 (116年)
+        "2027-01-01": { name: "元旦", off: true },
+        "2027-02-04": { name: "小年夜", off: true },
+        "2027-02-05": { name: "除夕", off: true },
+        "2027-02-06": { name: "春節初一", off: true },
+        "2027-02-07": { name: "春節初二", off: true },
+        "2027-02-08": { name: "春節初三", off: true },
+        "2027-02-09": { name: "春節補假", off: true },
+        "2027-02-10": { name: "春節補假", off: true },
+        "2027-02-28": { name: "和平紀念日", off: true },
+        "2027-03-01": { name: "228補假", off: true },
+        "2027-04-04": { name: "兒童節", off: true },
+        "2027-04-05": { name: "清明節", off: true },
+        "2027-04-06": { name: "兒童節補假", off: true },
+        "2027-04-30": { name: "勞動節補假", off: true },
+        "2027-05-01": { name: "勞動節", off: true },
+        "2027-06-09": { name: "端午節", off: true },
+        "2027-09-15": { name: "中秋節", off: true },
+        "2027-09-28": { name: "教師節", off: true },
+        "2027-10-10": { name: "國慶日", off: true },
+        "2027-10-11": { name: "國慶日補假", off: true },
+        "2027-10-25": { name: "臺灣光復節", off: true },
+        "2027-12-24": { name: "行憲紀念補假", off: true },
+        "2027-12-25": { name: "行憲紀念日", off: true },
+        "2027-12-31": { name: "元旦補假", off: true }
+      };
 
-      const DEFAULT_DEMO_EVENTS = [
-        {
-          id: "evt-1",
-          date: "2026-12-01",
-          time: "08:00",
-          title: "國小冬季游泳集訓營（第1天）",
-          kid: "",
-          location: "中壢國民運動中心",
-          notes: "記得帶泳帽、泳鏡、大毛巾與一套乾衣服，集合地點在大廳右側。",
-          done: false
-        },
-        {
-          id: "evt-2",
-          date: "2026-12-01",
-          time: "09:30",
-          title: "幼兒園美勞主題課",
-          kid: "",
-          location: "向日葵幼兒園 2F 教室",
-          notes: "需攜帶水壺與圍裙，避免顏料弄髒制服。",
-          done: false
-        },
-        {
-          id: "evt-3",
-          date: "2026-12-02",
-          time: "08:00",
-          title: "國小冬季游泳集訓營（第2天）",
-          kid: "",
-          location: "中壢國民運動中心",
-          notes: "今天進行自由式換氣練習，建議提前 10 分鐘到場暖身。",
-          done: false
-        },
-        {
-          id: "evt-4",
-          date: "2026-12-03",
-          time: "08:00",
-          title: "國小冬季游泳集訓營（第3天）",
-          kid: "",
-          location: "中壢國民運動中心",
-          notes: "請自備吹風機或防寒外套，下課後風大注意保暖。",
-          done: false
-        },
-        {
-          id: "evt-5",
-          date: "2026-12-03",
-          time: "16:30",
-          title: "鋼琴個別課",
-          kid: "",
-          location: "樂音音樂教室",
-          notes: "帶聯絡簿與拜爾教材，回家先複習第 18 頁。",
-          done: false
-        },
-        {
-          id: "evt-6",
-          date: "2026-12-04",
-          time: "08:00",
-          title: "國小冬季游泳集訓營（第4天）",
-          kid: "",
-          location: "中壢國民運動中心",
-          notes: "帶防水袋裝濕衣物。",
-          done: false
-        },
-        {
-          id: "evt-7",
-          date: "2026-12-04",
-          time: "14:00",
-          title: "幼兒園聖誕表演彩排",
-          kid: "",
-          location: "向日葵幼兒園 禮堂",
-          notes: "請穿紅色上衣與深色長褲，老師會發放聖誕帽。",
-          done: false
-        },
-        {
-          id: "evt-8",
-          date: "2026-12-05",
-          time: "08:00",
-          title: "國小冬季游泳集訓營（結業測驗）",
-          kid: "",
-          location: "中壢國民運動中心",
-          notes: "11:00 家長可入內觀賞成果發表，結束後頒發證書。",
-          done: false
-        },
-        {
-          id: "evt-9",
-          date: "2026-12-05",
-          time: "13:30",
-          title: "家庭公園野餐與腳踏車",
-          kid: "",
-          location: "青塘園生態公園",
-          notes: "攜帶野餐墊、防蚊液、水壺與安全帽。",
-          done: false
-        },
-        {
-          id: "evt-10",
-          date: "2026-12-17",
-          time: "18:30",
-          title: "安親班課後閱讀與繳交通知單",
-          kid: "",
-          location: "常春藤安親班",
-          notes: "記得把家長簽名後的校外教學同意書交給老師。",
-          done: false
-        },
-        {
-          id: "evt-11",
-          date: "2026-12-19",
-          time: "10:00",
-          title: "兒童牙科半年塗氟檢查",
-          kid: "",
-          location: "陽光親子牙醫診所",
-          notes: "必帶健保卡與兒童健康手冊；檢查前先刷牙，檢查後 30 分鐘勿進食。",
-          done: false
-        }
+      // 2026 & 2027 Solar Terms (二十四節氣, UTC+8)
+      const SOLAR_TERMS = {
+        "2026-01-05": "小寒", "2026-01-20": "大寒", "2026-02-04": "立春", "2026-02-18": "雨水",
+        "2026-03-05": "驚蟄", "2026-03-20": "春分", "2026-04-05": "清明", "2026-04-20": "穀雨",
+        "2026-05-05": "立夏", "2026-05-21": "小滿", "2026-06-05": "芒種", "2026-06-21": "夏至",
+        "2026-07-07": "小暑", "2026-07-23": "大暑", "2026-08-07": "立秋", "2026-08-23": "處暑",
+        "2026-09-07": "白露", "2026-09-23": "秋分", "2026-10-08": "寒露", "2026-10-23": "霜降",
+        "2026-11-07": "立冬", "2026-11-22": "小雪", "2026-12-07": "大雪", "2026-12-22": "冬至",
+        "2027-01-05": "小寒", "2027-01-20": "大寒", "2027-02-04": "立春", "2027-02-19": "雨水",
+        "2027-03-06": "驚蟄", "2027-03-21": "春分", "2027-04-05": "清明", "2027-04-20": "穀雨",
+        "2027-05-06": "立夏", "2027-05-21": "小滿", "2027-06-06": "芒種", "2027-06-21": "夏至",
+        "2027-07-07": "小暑", "2027-07-23": "大暑", "2027-08-08": "立秋", "2027-08-23": "處暑",
+        "2027-09-08": "白露", "2027-09-23": "秋分", "2027-10-08": "寒露", "2027-10-23": "霜降",
+        "2027-11-07": "立冬", "2027-11-22": "小雪", "2027-12-07": "大雪", "2027-12-22": "冬至"
+      };
+
+      // Major Taiwan God Birthdays keyed by exact Lunar month-day
+      const GOD_BIRTHDAYS = {
+        "1-1": ["元始天尊", "彌勒佛"],
+        "1-4": ["接神日"],
+        "1-5": ["迎財神"],
+        "1-6": ["清水祖師"],
+        "1-9": ["玉皇上帝(天公生)"],
+        "1-15": ["上元天官", "臨水夫人"],
+        "2-2": ["土地公(頭牙)", "濟公活佛"],
+        "2-3": ["文昌帝君"],
+        "2-15": ["九天玄女", "太上老君"],
+        "2-16": ["開漳聖王"],
+        "2-19": ["觀世音菩薩"],
+        "2-21": ["普賢菩薩"],
+        "3-3": ["玄天上帝"],
+        "3-15": ["保生大帝", "中路財神"],
+        "3-18": ["土地婆"],
+        "3-20": ["註生娘娘"],
+        "3-23": ["天上聖母(媽祖生)"],
+        "4-4": ["文殊菩薩"],
+        "4-8": ["釋迦佛祖(浴佛)"],
+        "4-14": ["呂洞賓祖師"],
+        "4-26": ["神農大帝"],
+        "5-7": ["巧聖先師(魯班)"],
+        "5-13": ["霞海城隍爺"],
+        "5-18": ["張天師"],
+        "6-3": ["韋馱護法"],
+        "6-6": ["虎爺聖誕"],
+        "6-19": ["觀世音成道"],
+        "6-24": ["關聖帝君(關公)"],
+        "7-1": ["鬼門開"],
+        "7-7": ["七星娘娘(七夕)"],
+        "7-15": ["中元地官(普渡)"],
+        "7-18": ["王母娘娘"],
+        "7-30": ["地藏王菩薩"],
+        "8-3": ["司命灶君"],
+        "8-15": ["月下老人", "土地公成道", "太陰星君"],
+        "8-27": ["孔子聖誕"],
+        "9-9": ["中壇元帥(三太子)"],
+        "9-19": ["觀世音出家"],
+        "9-30": ["藥師如來"],
+        "10-15": ["下元水官"],
+        "10-18": ["地母至尊"],
+        "11-11": ["太乙救苦天尊"],
+        "11-17": ["阿彌陀佛"],
+        "12-8": ["釋迦佛成道"],
+        "12-16": ["土地公(尾牙)"],
+        "12-24": ["送神日"]
+      };
+
+      // Traditional 十二建除 cycle (民俗參考)
+      const JIANCHU_CYCLE = [
+        { name: "建日", level: "平", yi: "出行、會友、上樑", ji: "動土、開倉" },
+        { name: "除日", level: "吉", yi: "掃除、求醫、解除、祭祀", ji: "嫁娶、遠行" },
+        { name: "滿日", level: "吉", yi: "祈福、開市、納財、簽約", ji: "服藥、栽種" },
+        { name: "平日", level: "平", yi: "修造、塗泥、平常事務", ji: "大動土木" },
+        { name: "定日", level: "吉", yi: "入學、訂盟、簽約、安床", ji: "訴訟、出遠門" },
+        { name: "執日", level: "平", yi: "捕捉、祭祀、守成", ji: "開市、搬遷" },
+        { name: "破日", level: "凶", yi: "破屋、壞垣、求醫", ji: "嫁娶、開業、簽約" },
+        { name: "危日", level: "凶", yi: "安床、祈福、納財", ji: "登高、涉水、遠行" },
+        { name: "成日", level: "吉", yi: "開學、開業、嫁娶、搬家", ji: "訴訟、爭執" },
+        { name: "收日", level: "平", yi: "收納、存錢、買賣", ji: "安葬、出遠門" },
+        { name: "開日", level: "吉", yi: "開市、入學、出行、聚會", ji: "安葬、動土" },
+        { name: "閉日", level: "凶", yi: "靜養、補垣、修補", ji: "開業、遠行、簽約" }
       ];
+
+      const lunarFmt = (() => {
+        try {
+          return new Intl.DateTimeFormat("zh-Hant-TW-u-ca-chinese", { month: "numeric", day: "numeric" });
+        } catch {
+          return null;
+        }
+      })();
+      const lunarDayNames = ["", "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
+        "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
+        "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"];
+      const lunarMonthNames = ["", "正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月", "臘月"];
+
+      const lunarCache = {};
+      function getLunarInfo(dateStr) {
+        if (lunarCache[dateStr]) return lunarCache[dateStr];
+        let lMonth = 1, lDay = 1, label = "";
+        if (lunarFmt) {
+          const dt = new Date(dateStr + "T12:00:00");
+          const parts = lunarFmt.formatToParts(dt);
+          const mStr = parts.find((p) => p.type === "month")?.value || "";
+          const dStr = parts.find((p) => p.type === "day")?.value || "";
+          const isLeap = mStr.includes("閏");
+          const mNum = parseInt(mStr.replace(/[^\d]/g, ""), 10);
+          const dNum = parseInt(dStr.replace(/[^\d]/g, ""), 10);
+          if (!isNaN(mNum) && !isNaN(dNum)) {
+            lMonth = mNum;
+            lDay = dNum;
+            const mText = (isLeap ? "閏" : "") + (lunarMonthNames[lMonth] || `${lMonth}月`);
+            const dText = lunarDayNames[lDay] || `${lDay}`;
+            label = lDay === 1 ? mText : dText;
+            const full = `${mText}${dText}`;
+            const key = `${lMonth}-${lDay}`;
+            const gods = !isLeap ? (GOD_BIRTHDAYS[key] || []) : [];
+            const dayIdx = Math.floor(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) / 86400000);
+            const jianchu = JIANCHU_CYCLE[((dayIdx % 12) + 12) % 12];
+            lunarCache[dateStr] = { lMonth, lDay, label, full, gods, jianchu };
+            return lunarCache[dateStr];
+          }
+        }
+        return { lMonth: 0, lDay: 0, label: "", full: "", gods: [], jianchu: JIANCHU_CYCLE[0] };
+      }
+
+      const LEGACY_DEMO_IDS = new Set(["evt-1","evt-2","evt-3","evt-4","evt-5","evt-6","evt-7","evt-8","evt-9","evt-10","evt-11"]);
+
+      const DEFAULT_DISPLAY_PREFS = {
+        holidays: true,
+        lunar: true,
+        solarTerms: true,
+        gods: false,
+        almanac: false
+      };
+
+      const DEFAULT_STATE = {
+        planTitle: "家庭行事曆",
+        members: [],
+        events: [],
+        apiKey: "",
+        bgMode: "dots",
+        customBgDataUrl: "",
+        year: _now.getFullYear(),
+        month: _now.getMonth(),
+        filterKid: "all",
+        selectedDate: null,
+        viewMode: "both",
+        mainTab: "schedule",
+        displayPrefs: { ...DEFAULT_DISPLAY_PREFS },
+        archiveTab: "done"
+      };
+
+      let state = loadState();
+      let formSelectedKid = state.members[0]?.id || "";
+      let pasteSelectedMemberId = "";
+      let editSelectedKid = state.members[0]?.id || "";
+      let repeatWeekdays = new Set();
+      let uploadQueue = [];
+      let toastTimer = null;
+      let confirmAction = null;
+      let activeDetailDate = "";
+
+      function loadState() {
+        let customBg = "";
+        try { customBg = localStorage.getItem(BG_STORAGE_KEY) || ""; } catch {}
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            const members = Array.isArray(parsed.members) ? parsed.members : [];
+            const events = Array.isArray(parsed.events)
+              ? parsed.events.filter((e) => !LEGACY_DEMO_IDS.has(e.id))
+              : [];
+            return {
+              ...DEFAULT_STATE,
+              ...parsed,
+              members,
+              events,
+              displayPrefs: { ...DEFAULT_DISPLAY_PREFS, ...(parsed.displayPrefs || {}) },
+              customBgDataUrl: customBg || parsed.customBgDataUrl || ""
+            };
+          }
+        } catch (err) {
+          console.warn("Unable to read localStorage:", err);
+        }
+        return { ...DEFAULT_STATE, displayPrefs: { ...DEFAULT_DISPLAY_PREFS }, customBgDataUrl: customBg };
+      }
+
+      function saveBgOnly(dataUrl) {
+        try {
+          if (dataUrl) localStorage.setItem(BG_STORAGE_KEY, dataUrl);
+          else localStorage.removeItem(BG_STORAGE_KEY);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            planTitle: state.planTitle,
+            members: state.members,
+            events: state.events,
+            apiKey: state.apiKey,
+            bgMode: state.bgMode,
+            year: state.year,
+            month: state.month,
+            viewMode: state.viewMode,
+            mainTab: state.mainTab,
+            displayPrefs: state.displayPrefs
+          }));
+        } catch (err) {
+          console.warn("Unable to write schedule:", err);
+          showToast("儲存失敗：手機儲存空間不足，請先備份 JSON");
+        }
+      }
 
       function hexToRgb(hex) {
         const clean = String(hex || "#F26D8F").replace("#", "");
@@ -804,90 +966,17 @@
         return state.members.find((m) => m.id === id) || null;
       }
 
-      const DEFAULT_STATE = {
-        planTitle: "12 月家庭課程表",
-        members: DEFAULT_MEMBERS.map((m) => ({ ...m })),
-        events: [],
-        apiKey: "",
-        bgMode: "dots", // "custom" | "dots"
-        customBgDataUrl: "",
-        year: 2026,
-        month: 11,
-        filterKid: "all",
-        selectedDate: null,
-        viewMode: "both",
-        mainTab: "schedule"
-      };
-
-      let state = loadState();
-      let formSelectedKid = state.members[0]?.id || "";
-      let editSelectedKid = state.members[0]?.id || "";
-      let uploadQueue = [];
-      let toastTimer = null;
-
-      const LEGACY_DEMO_IDS = new Set(["evt-1","evt-2","evt-3","evt-4","evt-5","evt-6","evt-7","evt-8","evt-9","evt-10","evt-11"]);
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            const members = Array.isArray(parsed.members) ? parsed.members : [];
-            const events = Array.isArray(parsed.events)
-              ? parsed.events.filter((e) => !LEGACY_DEMO_IDS.has(e.id))
-              : [];
-            return {
-              ...DEFAULT_STATE,
-              ...parsed,
-              members,
-              events
-            };
-          }
-        } catch (err) {
-          console.warn("Unable to read localStorage:", err);
-        }
-        return {
-          ...DEFAULT_STATE,
-          members: [],
-          events: []
-        };
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            planTitle: state.planTitle,
-            members: state.members,
-            events: state.events,
-            apiKey: state.apiKey,
-            bgMode: state.bgMode,
-            customBgDataUrl: state.customBgDataUrl,
-            year: state.year,
-            month: state.month
-          }));
-        } catch (err) {
-          console.warn("Unable to write localStorage (maybe image too large):", err);
-          if (state.bgMode === "custom" && state.customBgDataUrl) {
-            showToast("圖片已套用（檔案較大，重新整理後可能需重選）");
-          }
-        }
-      }
-
       function applyBackground() {
         const layer = document.getElementById("bgLayer");
         const overlay = document.getElementById("bgOverlay");
         const thumb = document.getElementById("bgPreviewThumb");
         const label = document.getElementById("bgModeLabel");
-
         layer.classList.remove("bg-dots");
         if (state.bgMode === "custom" && state.customBgDataUrl) {
           layer.style.backgroundImage = `url("${state.customBgDataUrl}")`;
           layer.style.backgroundSize = "cover";
           overlay.style.background = "rgba(255, 252, 249, 0.22)";
-          if (thumb) {
-            thumb.style.backgroundImage = `url("${state.customBgDataUrl}")`;
-            thumb.style.backgroundColor = "#fdf7f4";
-          }
+          if (thumb) thumb.style.backgroundImage = `url("${state.customBgDataUrl}")`;
           if (label) label.textContent = "自訂照片";
         } else {
           layer.style.backgroundImage = "";
@@ -896,7 +985,6 @@
           if (thumb) {
             thumb.style.backgroundImage =
               "radial-gradient(circle at 30% 30%, rgba(246,179,195,0.6) 0, rgba(246,179,195,0.6) 10px, transparent 11px), radial-gradient(circle at 70% 70%, rgba(243,189,81,0.55) 0, rgba(243,189,81,0.55) 8px, transparent 9px)";
-            thumb.style.backgroundColor = "#fdf7f4";
           }
           if (label) label.textContent = "水彩圓點";
         }
@@ -920,14 +1008,8 @@
         }
       }
 
-      function pad2(n) {
-        return String(n).padStart(2, "0");
-      }
-
-      function formatDateStr(y, mZero, d) {
-        return `${y}-${pad2(mZero + 1)}-${pad2(d)}`;
-      }
-
+      function pad2(n) { return String(n).padStart(2, "0"); }
+      function formatDateStr(y, mZero, d) { return `${y}-${pad2(mZero + 1)}-${pad2(d)}`; }
       function formatTimeRange(evt) {
         const start = (evt?.time || "").trim();
         const end = (evt?.endTime || "").trim();
@@ -936,78 +1018,171 @@
         if (end) return `至 ${end}`;
         return "全天";
       }
-
       function shortDateLabel(dateStr) {
-        const parts = dateStr.split("-");
-        if (parts.length !== 3) return dateStr;
-        return `${parseInt(parts[1], 10)}/${parseInt(parts[2], 10)}`;
+        const p = dateStr.split("-");
+        return p.length === 3 ? `${parseInt(p[1], 10)}/${parseInt(p[2], 10)}` : dateStr;
       }
-
       function weekdayLabel(dateStr) {
         const dt = new Date(dateStr + "T00:00:00");
-        const names = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
-        return isNaN(dt.getTime()) ? "" : names[dt.getDay()];
+        return isNaN(dt.getTime()) ? "" : "週" + WEEKDAY_SHORT[dt.getDay()];
       }
-
       function escapeHtml(str) {
         return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
-
-      // Format multi-line or semicolon-packed notes into crisp, scannable lines
       function formatNotesHtml(raw) {
         const text = String(raw || "").trim();
         if (!text) return "";
-        // Split on explicit newlines; if a single line is long and uses semicolons or bullets, split nicely
         let lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
         if (lines.length === 1 && /[；;|•]/.test(lines[0])) {
           lines = lines[0].split(/[；;|•]+/).map((l) => l.trim()).filter(Boolean);
         }
         return lines.map((line) => {
           let safe = escapeHtml(line);
-          // Highlight leading time (e.g. 13:00- or 13:00：) or key labels (費用：, 名額上限, 注意：, 地點：, 集合：, 攜帶：, 限)
           safe = safe.replace(/^(\d{1,2}:\d{2}(?:\s*[-–~～至到]\s*\d{1,2}:\d{2})?\s*[-–：:]?)/, '<span class="inline-block font-extrabold text-[#9a6309] tabular-nums mr-1">$1</span>');
           safe = safe.replace(/^(費用|名額上限|名額|對象|條件|開班條件|集合|地點|攜帶|請帶|注意|注意事項|備註|提醒|報名)(：|:|\s)/, '<span class="font-extrabold text-[#8a5808]">$1$2</span>');
           return `<div class="flex items-start gap-1.5 leading-relaxed"><span class="text-[#d4951f] font-bold mt-[1px] shrink-0">•</span><span class="min-w-0 break-words">${safe}</span></div>`;
         }).join("");
       }
 
-      function getFilteredEvents() {
+      // Split events cleanly into: active upcoming, completed, expired
+      function getFilteredAllEvents() {
         return state.events
-          .filter((evt) => {
-            if (state.filterKid === "all") return true;
-            const filterMem = state.members.find((m) => m.id === state.filterKid);
-            if (filterMem?.isShared) return evt.kid === filterMem.id;
-            return evt.kid === state.filterKid;
-          })
+          .filter((evt) => state.filterKid === "all" || evt.kid === state.filterKid)
           .sort((a, b) => {
             const cmp = a.date.localeCompare(b.date);
-            if (cmp !== 0) return cmp;
-            return (a.time || "23:59").localeCompare(b.time || "23:59");
+            return cmp !== 0 ? cmp : (a.time || "23:59").localeCompare(b.time || "23:59");
           });
       }
+      function splitEvents(evts) {
+        const active = [], done = [], expired = [];
+        evts.forEach((e) => {
+          if (e.done) done.push(e);
+          else if (e.date < TODAY_STR) expired.push(e);
+          else active.push(e);
+        });
+        done.sort((a, b) => b.date.localeCompare(a.date));
+        expired.sort((a, b) => b.date.localeCompare(a.date));
+        return { active, done, expired };
+      }
 
-      function expandDateRange(startStr, endStr) {
-        const dates = [];
+      // Apple Calendar-style recurrence generator
+      function generateRecurrenceDates(startStr, endStr, repeatType, repeatUntilStr) {
         const start = new Date(startStr + "T00:00:00");
-        const end = endStr ? new Date(endStr + "T00:00:00") : start;
         if (isNaN(start.getTime())) return [];
-        const finalEnd = isNaN(end.getTime()) || end < start ? start : end;
-        const cur = new Date(start);
-        let guard = 0;
-        while (cur <= finalEnd && guard < 62) {
-          dates.push(formatDateStr(cur.getFullYear(), cur.getMonth(), cur.getDate()));
-          cur.setDate(cur.getDate() + 1);
-          guard++;
+        const dates = [];
+        const MAX_ITEMS = 120;
+
+        if (repeatType === "none") {
+          const end = endStr ? new Date(endStr + "T00:00:00") : start;
+          const finalEnd = isNaN(end.getTime()) || end < start ? start : end;
+          const cur = new Date(start);
+          while (cur <= finalEnd && dates.length < MAX_ITEMS) {
+            dates.push(formatDateStr(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+            cur.setDate(cur.getDate() + 1);
+          }
+          return dates;
+        }
+
+        const until = repeatUntilStr ? new Date(repeatUntilStr + "T00:00:00") : new Date(start.getFullYear(), start.getMonth() + 2, start.getDate());
+        const finalUntil = isNaN(until.getTime()) || until < start ? start : until;
+
+        if (repeatType === "daily") {
+          const cur = new Date(start);
+          while (cur <= finalUntil && dates.length < MAX_ITEMS) {
+            dates.push(formatDateStr(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+            cur.setDate(cur.getDate() + 1);
+          }
+        } else if (repeatType === "weekly" || repeatType === "biweekly") {
+          const stepWeeks = repeatType === "biweekly" ? 2 : 1;
+          const chosenDays = repeatWeekdays.size > 0 ? Array.from(repeatWeekdays).sort() : [start.getDay()];
+          const baseWeekStart = new Date(start);
+          baseWeekStart.setDate(start.getDate() - start.getDay());
+          let weekIdx = 0;
+          while (dates.length < MAX_ITEMS) {
+            const ws = new Date(baseWeekStart);
+            ws.setDate(baseWeekStart.getDate() + weekIdx * 7 * stepWeeks);
+            if (ws > finalUntil && weekIdx > 0) break;
+            for (const wd of chosenDays) {
+              const cand = new Date(ws);
+              cand.setDate(ws.getDate() + wd);
+              if (cand >= start && cand <= finalUntil && dates.length < MAX_ITEMS) {
+                dates.push(formatDateStr(cand.getFullYear(), cand.getMonth(), cand.getDate()));
+              }
+            }
+            weekIdx++;
+            if (weekIdx > 104) break;
+          }
+        } else if (repeatType === "monthly") {
+          let mOffset = 0;
+          while (dates.length < MAX_ITEMS) {
+            const y = start.getFullYear() + Math.floor((start.getMonth() + mOffset) / 12);
+            const m = (start.getMonth() + mOffset) % 12;
+            const maxDay = new Date(y, m + 1, 0).getDate();
+            const d = Math.min(start.getDate(), maxDay);
+            const cand = new Date(y, m, d);
+            if (cand > finalUntil) break;
+            if (cand >= start) dates.push(formatDateStr(y, m, d));
+            mOffset++;
+          }
         }
         return dates;
       }
 
-      // --------- Rendering Functions ---------
+      function renderRepeatControls() {
+        const type = document.getElementById("inputRepeat").value;
+        const wrap = document.getElementById("repeatOptionsWrap");
+        const wdWrap = document.getElementById("repeatWeekdaysWrap");
+        const preview = document.getElementById("repeatPreviewText");
+        if (type === "none") {
+          wrap.classList.add("hidden");
+          return;
+        }
+        wrap.classList.remove("hidden");
+        const showWeekdays = type === "weekly" || type === "biweekly";
+        wdWrap.classList.toggle("hidden", !showWeekdays);
+
+        const startVal = document.getElementById("inputStartDate").value;
+        const untilEl = document.getElementById("inputRepeatUntil");
+        if (!untilEl.value && startVal) {
+          const dt = new Date(startVal + "T00:00:00");
+          if (!isNaN(dt.getTime())) {
+            dt.setMonth(dt.getMonth() + 2);
+            untilEl.value = formatDateStr(dt.getFullYear(), dt.getMonth(), dt.getDate());
+          }
+        }
+        if (showWeekdays && repeatWeekdays.size === 0 && startVal) {
+          const dt = new Date(startVal + "T00:00:00");
+          if (!isNaN(dt.getTime())) repeatWeekdays.add(dt.getDay());
+        }
+
+        const wdContainer = document.getElementById("repeatWeekdayPills");
+        wdContainer.innerHTML = "";
+        WEEKDAY_SHORT.forEach((lbl, idx) => {
+          const active = repeatWeekdays.has(idx);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `py-1.5 rounded-full text-xs font-bold border transition ${
+            active ? "bg-[#f67c9b] border-[#f67c9b] text-white" : "bg-white border-[#ebd1d7] text-[#6d5956]"
+          }`;
+          b.textContent = lbl;
+          b.addEventListener("click", () => {
+            if (repeatWeekdays.has(idx)) {
+              if (repeatWeekdays.size > 1) repeatWeekdays.delete(idx);
+            } else {
+              repeatWeekdays.add(idx);
+            }
+            renderRepeatControls();
+          });
+          wdContainer.appendChild(b);
+        });
+
+        const count = startVal ? generateRecurrenceDates(startVal, "", type, untilEl.value).length : 0;
+        preview.textContent = count > 0 ? `預計會自動排入 ${count} 筆行程${count >= 120 ? "（單次上限 120 筆）" : ""}` : "";
+      }
+
+      // --------- Rendering ---------
       function renderAll() {
         applyBackground();
         document.getElementById("planTitleText").textContent = state.planTitle;
@@ -1021,26 +1196,84 @@
           badge.className = "inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-[#fff8e6] text-[#9a6b16] border border-[#f1d898]";
         }
 
-        if (formSelectedKid && !state.members.some((m) => m.id === formSelectedKid)) {
-          formSelectedKid = "";
-        }
-        if (state.filterKid !== "all" && !state.members.some((m) => m.id === state.filterKid)) {
-          state.filterKid = "all";
-        }
+        if (formSelectedKid && !state.members.some((m) => m.id === formSelectedKid)) formSelectedKid = "";
+        if (state.filterKid !== "all" && !state.members.some((m) => m.id === state.filterKid)) state.filterKid = "all";
 
+        renderMainTabs();
+        renderDisplayToggles();
         renderKidSelectorPills("formKidPills", formSelectedKid, true);
         renderFilterBar();
-        renderMainTabs();
         renderViewTabs();
+        renderPasteMemberSelector();
         if (uploadQueue.length > 0) renderUploadQueue();
-        renderDayPills();
+
+        const { active, done, expired } = splitEvents(getFilteredAllEvents());
+        renderStats(active, done, expired);
+        renderDayPills(active);
         renderCalendar();
-        renderItineraryList();
-        renderStats();
+        renderActiveList(active);
+        renderArchiveZone(done, expired);
         refreshIcons();
       }
 
-      function renderKidSelectorPills(containerId, activeId, includeAddBtn = false) {
+      function setMainTab(tab, scrollTop = false) {
+        state.mainTab = tab === "upload" ? "upload" : "schedule";
+        saveState();
+        renderMainTabs();
+        if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderMainTabs() {
+        const isUpload = state.mainTab === "upload";
+        document.getElementById("panelUpload").classList.toggle("hidden", !isUpload);
+        document.getElementById("panelSchedule").classList.toggle("hidden", isUpload);
+        const btnUpload = document.getElementById("tabBtnUpload");
+        const btnSchedule = document.getElementById("tabBtnSchedule");
+        const badge = document.getElementById("navScheduleCount");
+        const { active } = splitEvents(state.events);
+        const count = active.length;
+        if (isUpload) {
+          btnUpload.className = "main-tab-btn py-2.5 px-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition bg-[#f67c9b] text-white shadow-sm";
+          btnSchedule.className = "main-tab-btn py-2.5 px-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition text-[#6d5956] hover:bg-[#fff0f4]";
+          badge.className = count > 0 ? "min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-extrabold inline-flex items-center justify-center bg-[#ffe3eb] text-[#d95d7e]" : "hidden";
+        } else {
+          btnSchedule.className = "main-tab-btn py-2.5 px-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition bg-[#f67c9b] text-white shadow-sm";
+          btnUpload.className = "main-tab-btn py-2.5 px-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition text-[#6d5956] hover:bg-[#fff0f4]";
+          badge.className = count > 0 ? "min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-extrabold inline-flex items-center justify-center bg-white/25 text-white" : "hidden";
+        }
+        badge.textContent = String(count);
+      }
+
+      function renderDisplayToggles() {
+        const items = [
+          { key: "holidays", label: "國定假日" },
+          { key: "lunar", label: "農曆" },
+          { key: "solarTerms", label: "節氣" },
+          { key: "gods", label: "神明誕辰" },
+          { key: "almanac", label: "宜忌吉凶" }
+        ];
+        const wrap = document.getElementById("displayToggleChips");
+        wrap.innerHTML = "";
+        items.forEach((it) => {
+          const on = Boolean(state.displayPrefs[it.key]);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `px-3 py-1 rounded-full text-xs font-bold border transition flex items-center gap-1 ${
+            on ? "bg-[#f67c9b] border-[#f67c9b] text-white" : "bg-white border-[#e8d4d9] text-[#7b6764]"
+          }`;
+          btn.innerHTML = `${on ? '<i data-lucide="check" class="w-3 h-3"></i>' : ""}${it.label}`;
+          btn.addEventListener("click", () => {
+            state.displayPrefs[it.key] = !on;
+            saveState();
+            renderDisplayToggles();
+            renderCalendar();
+            refreshIcons();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderKidSelectorPills(containerId, activeId, includeAddBtn) {
         const wrap = document.getElementById(containerId);
         wrap.innerHTML = "";
         state.members.forEach((m) => {
@@ -1055,16 +1288,15 @@
           btn.innerHTML = `<span class="w-2 h-2 rounded-full" style="background:${isActive ? "#fff" : info.color}"></span>${escapeHtml(info.name)}`;
           btn.addEventListener("click", () => {
             if (containerId === "formKidPills") {
-              formSelectedKid = m.id;
+              formSelectedKid = isActive ? "" : m.id;
               renderKidSelectorPills("formKidPills", formSelectedKid, true);
             } else {
-              editSelectedKid = m.id;
+              editSelectedKid = isActive ? "" : m.id;
               renderKidSelectorPills("editKidPills", editSelectedKid, false);
             }
           });
           wrap.appendChild(btn);
         });
-
         if (includeAddBtn) {
           const addBtn = document.createElement("button");
           addBtn.type = "button";
@@ -1073,9 +1305,7 @@
           addBtn.addEventListener("click", () => {
             const box = document.getElementById("inlineAddMemberWrap");
             box.classList.toggle("hidden");
-            if (!box.classList.contains("hidden")) {
-              document.getElementById("inlineMemberName").focus();
-            }
+            if (!box.classList.contains("hidden")) document.getElementById("inlineMemberName").focus();
           });
           wrap.appendChild(addBtn);
         }
@@ -1085,19 +1315,15 @@
       function renderFilterBar() {
         const bar = document.getElementById("filterKidBar");
         bar.innerHTML = "";
-
-        const allActive = state.filterKid === "all";
         const allBtn = document.createElement("button");
         allBtn.type = "button";
+        const allActive = state.filterKid === "all";
         allBtn.className = "px-3 py-1 rounded-full text-xs font-bold border transition";
         allBtn.style.background = allActive ? "#f67c9b" : "#fff5f7";
         allBtn.style.borderColor = allActive ? "#f67c9b" : "#edd4da";
         allBtn.style.color = allActive ? "#fff" : "#5b4846";
         allBtn.textContent = "全部";
-        allBtn.addEventListener("click", () => {
-          state.filterKid = "all";
-          renderAll();
-        });
+        allBtn.addEventListener("click", () => { state.filterKid = "all"; renderAll(); });
         bar.appendChild(allBtn);
 
         state.members.forEach((m) => {
@@ -1110,43 +1336,9 @@
           btn.style.borderColor = active ? info.color : info.border;
           btn.style.color = active ? "#fff" : info.text;
           btn.innerHTML = `<span class="w-2 h-2 rounded-full" style="background:${active ? "#fff" : info.color}"></span>${escapeHtml(info.name)}`;
-          btn.addEventListener("click", () => {
-            state.filterKid = m.id;
-            renderAll();
-          });
+          btn.addEventListener("click", () => { state.filterKid = m.id; renderAll(); });
           bar.appendChild(btn);
         });
-      }
-
-      function setMainTab(tab, scrollTop = false) {
-        state.mainTab = tab === "upload" ? "upload" : "schedule";
-        renderMainTabs();
-        if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function renderMainTabs() {
-        const isUpload = state.mainTab === "upload";
-        document.getElementById("panelUpload").classList.toggle("hidden", !isUpload);
-        document.getElementById("panelSchedule").classList.toggle("hidden", isUpload);
-
-        const btnUpload = document.getElementById("tabBtnUpload");
-        const btnSchedule = document.getElementById("tabBtnSchedule");
-        const badge = document.getElementById("navScheduleCount");
-
-        if (isUpload) {
-          btnUpload.className = "main-tab-btn py-2.5 px-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition bg-[#f67c9b] text-white shadow-sm";
-          btnSchedule.className = "main-tab-btn py-2.5 px-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition text-[#6d5956] hover:bg-[#fff0f4]";
-          badge.className = state.events.length > 0
-            ? "min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-extrabold inline-flex items-center justify-center bg-[#ffe3eb] text-[#d95d7e]"
-            : "hidden";
-        } else {
-          btnSchedule.className = "main-tab-btn py-2.5 px-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition bg-[#f67c9b] text-white shadow-sm";
-          btnUpload.className = "main-tab-btn py-2.5 px-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition text-[#6d5956] hover:bg-[#fff0f4]";
-          badge.className = state.events.length > 0
-            ? "min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-extrabold inline-flex items-center justify-center bg-white/25 text-white"
-            : "hidden";
-        }
-        badge.textContent = String(state.events.length);
       }
 
       function renderViewTabs() {
@@ -1160,25 +1352,20 @@
         document.getElementById("listSection").classList.toggle("hidden", state.viewMode === "calendar");
       }
 
-      function renderStats() {
-        const filtered = getFilteredEvents();
-        const uniqueDates = new Set(filtered.map((e) => e.date)).size;
-        const doneCount = filtered.filter((e) => e.done).length;
+      function renderStats(active, done, expired) {
+        const uniqueDates = new Set(active.map((e) => e.date)).size;
         document.getElementById("planStatsText").textContent =
-          `共 ${filtered.length} 筆行程 · ${uniqueDates} 天有安排${doneCount > 0 ? ` · 已完成 ${doneCount} 筆` : ""}`;
+          `待辦 ${active.length} 筆（${uniqueDates} 天）· 已完成 ${done.length} · 已過期 ${expired.length}`;
       }
 
-      function renderDayPills() {
+      function renderDayPills(activeEvents) {
         const wrap = document.getElementById("dayPillsWrap");
         wrap.innerHTML = "";
-        const filtered = getFilteredEvents();
-        const dates = Array.from(new Set(filtered.map((e) => e.date))).sort();
-
+        const dates = Array.from(new Set(activeEvents.map((e) => e.date))).sort();
         if (dates.length === 0) {
-          wrap.innerHTML = '<span class="text-xs text-[#9c8480] py-1">目前尚未有排定日期</span>';
+          wrap.innerHTML = '<span class="text-xs text-[#9c8480] py-1">目前沒有即將到來的行程</span>';
           return;
         }
-
         const allBtn = document.createElement("button");
         allBtn.type = "button";
         const allActive = state.selectedDate === null;
@@ -1186,10 +1373,7 @@
           allActive ? "bg-[#f67c9b] border-[#f67c9b] text-white shadow-sm" : "bg-white border-[#edd4da] text-[#5b4846] hover:bg-[#fff0f4]"
         }`;
         allBtn.innerHTML = `<div class="text-[10px] font-semibold opacity-80">全部</div><div class="text-xs font-extrabold">${dates.length}天</div>`;
-        allBtn.addEventListener("click", () => {
-          state.selectedDate = null;
-          renderAll();
-        });
+        allBtn.addEventListener("click", () => { state.selectedDate = null; renderAll(); });
         wrap.appendChild(allBtn);
 
         dates.forEach((d, idx) => {
@@ -1203,10 +1387,7 @@
           btn.addEventListener("click", () => {
             state.selectedDate = active ? null : d;
             const dt = new Date(d + "T00:00:00");
-            if (!isNaN(dt.getTime())) {
-              state.year = dt.getFullYear();
-              state.month = dt.getMonth();
-            }
+            if (!isNaN(dt.getTime())) { state.year = dt.getFullYear(); state.month = dt.getMonth(); }
             renderAll();
           });
           wrap.appendChild(btn);
@@ -1217,12 +1398,11 @@
         document.getElementById("calendarMonthTitle").textContent = `${state.year}年 ${state.month + 1}月`;
         const grid = document.getElementById("calendarGrid");
         grid.innerHTML = "";
-
+        const prefs = state.displayPrefs;
         const firstDay = new Date(state.year, state.month, 1).getDay();
         const daysInMonth = new Date(state.year, state.month + 1, 0).getDate();
-        const filtered = getFilteredEvents();
         const byDate = {};
-        filtered.forEach((e) => {
+        getFilteredAllEvents().forEach((e) => {
           if (!byDate[e.date]) byDate[e.date] = [];
           byDate[e.date].push(e);
         });
@@ -1238,51 +1418,65 @@
           const evs = byDate[dStr] || [];
           const isToday = dStr === TODAY_STR;
           const isSelected = state.selectedDate === dStr;
+          const holiday = prefs.holidays ? TW_HOLIDAYS[dStr] : null;
+          const solarTerm = prefs.solarTerms ? SOLAR_TERMS[dStr] : null;
+          const lunarInfo = (prefs.lunar || prefs.gods || prefs.almanac) ? getLunarInfo(dStr) : null;
 
           const cell = document.createElement("button");
           cell.type = "button";
-          cell.className = "cal-cell rounded-2xl p-1.5 sm:p-2 border text-left flex flex-col justify-start gap-1 overflow-hidden";
-          if (isSelected) {
-            cell.classList.add("bg-[#fff0f4]", "border-[#f67c9b]", "ring-1", "ring-[#f67c9b]/40");
-          } else if (isToday) {
-            cell.classList.add("bg-[#fff9ea]", "border-[#f0cf7b]");
-          } else if (evs.length > 0) {
-            cell.classList.add("bg-white", "border-[#eed8de]", "hover:border-[#f4a5b9]");
-          } else {
-            cell.classList.add("bg-white/65", "border-[#f3e6e9]", "hover:bg-white");
+          cell.className = "cal-cell rounded-2xl p-1 sm:p-1.5 border text-left flex flex-col justify-start gap-0.5 overflow-hidden";
+          if (isSelected) cell.classList.add("bg-[#fff0f4]", "border-[#f67c9b]", "ring-1", "ring-[#f67c9b]/40");
+          else if (isToday) cell.classList.add("bg-[#fff9ea]", "border-[#f0cf7b]");
+          else if (holiday) cell.classList.add("bg-[#fff5f6]", "border-[#f5c7d0]");
+          else if (evs.length > 0) cell.classList.add("bg-white", "border-[#eed8de]", "hover:border-[#f4a5b9]");
+          else cell.classList.add("bg-white/65", "border-[#f3e6e9]", "hover:bg-white");
+
+          const dayNumColor = isToday ? "text-[#b87b16]" : isSelected ? "text-[#d95d7e]" : holiday ? "text-[#d13b59]" : "text-[#4c3d3b]";
+          const almanacBadge = prefs.almanac && lunarInfo
+            ? `<span class="text-[8px] font-extrabold px-1 rounded ${lunarInfo.jianchu.level === "吉" ? "bg-[#e7f6f0] text-[#267359]" : lunarInfo.jianchu.level === "凶" ? "bg-[#ffecef] text-[#b83d55]" : "bg-[#f3eee8] text-[#7a6b5d]"}">${lunarInfo.jianchu.level}</span>`
+            : "";
+
+          let subLabel = "";
+          if (holiday) {
+            subLabel = `<div class="text-[9px] font-bold text-[#d13b59] truncate leading-tight">${escapeHtml(holiday.name)}</div>`;
+          } else if (solarTerm) {
+            subLabel = `<div class="text-[9px] font-bold text-[#2f7a64] truncate leading-tight">${escapeHtml(solarTerm)}</div>`;
+          } else if (prefs.lunar && lunarInfo && lunarInfo.label) {
+            subLabel = `<div class="text-[9px] text-[#9b8581] truncate leading-tight">${escapeHtml(lunarInfo.label)}</div>`;
           }
 
-          const headHtml = `<div class="flex items-center justify-between w-full">
-            <span class="text-xs font-extrabold ${isToday ? "text-[#b87b16]" : isSelected ? "text-[#d95d7e]" : "text-[#4c3d3b]"}">${day}</span>
-            ${evs.length > 0 ? `<span class="text-[9px] font-bold text-[#9c8480] hidden sm:inline">${evs.length}</span>` : ""}
-          </div>`;
+          let godLine = "";
+          if (prefs.gods && lunarInfo && lunarInfo.gods.length > 0) {
+            godLine = `<div class="text-[8px] text-[#a06814] bg-[#fff4d8] rounded px-1 truncate leading-tight">${escapeHtml(lunarInfo.gods[0])}</div>`;
+          }
 
           let markersHtml = "";
           if (evs.length > 0) {
             const dots = evs.slice(0, 4).map((e) => {
               const info = memberTheme(getMemberById(e.kid));
-              return `<span class="w-1.5 h-1.5 rounded-full inline-block" style="background:${info.color}"></span>`;
+              return `<span class="w-1.5 h-1.5 rounded-full inline-block ${e.done ? "opacity-40" : ""}" style="background:${info.color}"></span>`;
             }).join("");
-
             const chips = evs.slice(0, 2).map((e) => {
               const info = memberTheme(getMemberById(e.kid));
-              return `<div class="truncate text-[10px] font-semibold px-1.5 py-0.5 rounded-md leading-tight" style="background:${info.bg};color:${info.text}">${escapeHtml(e.title)}</div>`;
+              return `<div class="truncate text-[9px] font-semibold px-1 py-0.5 rounded leading-tight ${e.done ? "opacity-50 line-through" : ""}" style="background:${info.bg};color:${info.text}">${escapeHtml(e.title)}</div>`;
             }).join("");
-
-            const more = evs.length > 2 ? `<div class="text-[9px] font-bold text-[#9c8480] pl-1">+${evs.length - 2} 筆</div>` : "";
             markersHtml = `<div class="flex flex-wrap gap-0.5 sm:hidden mt-0.5">${dots}</div>
-                           <div class="hidden sm:flex flex-col gap-0.5 w-full mt-0.5">${chips}${more}</div>`;
+                           <div class="hidden sm:flex flex-col gap-0.5 w-full mt-0.5">${chips}${evs.length > 2 ? `<div class="text-[8px] font-bold text-[#9c8480]">+${evs.length - 2}</div>` : ""}</div>`;
           }
 
-          cell.innerHTML = headHtml + markersHtml;
+          cell.innerHTML = `
+            <div class="flex items-center justify-between w-full gap-0.5">
+              <span class="text-xs font-extrabold ${dayNumColor}">${day}</span>
+              ${almanacBadge}
+            </div>
+            ${subLabel}
+            ${godLine}
+            ${markersHtml}
+          `;
           cell.addEventListener("click", () => {
             state.selectedDate = dStr;
             renderAll();
-            if (state.viewMode === "calendar" || evs.length > 0) {
-              openDayDetailModal(dStr);
-            } else if (state.viewMode === "both") {
-              document.getElementById("listSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }
+            openDayDetailModal(dStr);
           });
           grid.appendChild(cell);
         }
@@ -1291,16 +1485,42 @@
         leg.innerHTML = state.members.map((m) => {
           const info = memberTheme(m);
           return `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${info.color}"></span>${escapeHtml(info.name)}</span>`;
-        }).join("") + `<span class="ml-auto text-[#9c8480]">點選日期可篩選下方行程</span>`;
+        }).join("") + `<span class="ml-auto text-[#9c8480]">點日期可看詳情與農民曆</span>`;
       }
 
-      function renderItineraryList() {
+      function buildEventRow(evt) {
+        const k = memberTheme(getMemberById(evt.kid));
+        const mapUrl = evt.location ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(evt.location)}` : "";
+        const row = document.createElement("div");
+        row.className = `p-4 sm:px-5 flex items-start gap-3 transition ${evt.done ? "opacity-65 bg-[#fcf9f9]" : "hover:bg-[#fffcfd]"}`;
+        row.innerHTML = `
+          <button type="button" data-action="toggle" data-id="${evt.id}" title="${evt.done ? "標記未完成" : "標記完成"}" class="mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition" style="border-color:${k.color};background:${evt.done ? k.color : "#fff"}">
+            ${evt.done ? '<i data-lucide="check" class="w-3 h-3 text-white"></i>' : ""}
+          </button>
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold tabular-nums text-[#3e302e]">${escapeHtml(formatTimeRange(evt))}</span>
+              ${k.name ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border" style="background:${k.bg};border-color:${k.border};color:${k.text}"><span class="w-1.5 h-1.5 rounded-full" style="background:${k.color}"></span>${escapeHtml(k.name)}</span>` : ""}
+              ${evt.seriesId ? '<span class="text-[10px] font-semibold text-[#9c8480] inline-flex items-center gap-0.5"><i data-lucide="repeat" class="w-3 h-3"></i>重複</span>' : ""}
+            </div>
+            <p class="text-[15px] font-extrabold text-[#3e302e] leading-snug tracking-tight ${evt.done ? "line-through" : ""}">${escapeHtml(evt.title)}</p>
+            ${evt.location ? `<a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-[#6e5d5a] hover:text-[#d95d7e]"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#d95d7e] shrink-0"></i><span class="underline decoration-[#e8ccd3] underline-offset-2">${escapeHtml(evt.location)}</span></a>` : ""}
+            ${evt.notes ? `<div class="rounded-2xl bg-[#fffaf0] border border-[#f2dca2] px-3.5 py-2.5 text-xs text-[#5d4618] space-y-1"><div class="flex items-center gap-1.5 text-[11px] font-extrabold text-[#a06a11] pb-0.5"><i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-[#d4951f] shrink-0"></i><span>內容與注意事項</span></div><div class="space-y-1">${formatNotesHtml(evt.notes)}</div></div>` : ""}
+          </div>
+          <div class="flex flex-col gap-1 shrink-0">
+            <button type="button" data-action="edit" data-id="${evt.id}" title="編輯" class="w-8 h-8 rounded-full text-[#9c8480] hover:bg-[#fff0f4] hover:text-[#d95d7e] flex items-center justify-center"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+            <button type="button" data-action="delete" data-id="${evt.id}" title="刪除" class="w-8 h-8 rounded-full text-[#9c8480] hover:bg-[#ffe9ee] hover:text-[#d94a6a] flex items-center justify-center"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+          </div>
+        `;
+        return row;
+      }
+
+      function renderActiveList(activeEvents) {
         const container = document.getElementById("itineraryList");
         const chip = document.getElementById("selectedDateChip");
         const showAllBtn = document.getElementById("btnShowAllDates");
-        let events = getFilteredEvents();
-
-        if (state.selectedDate) {
+        let events = activeEvents;
+        if (state.selectedDate && state.selectedDate >= TODAY_STR) {
           events = events.filter((e) => e.date === state.selectedDate);
           chip.classList.remove("hidden");
           chip.textContent = `${shortDateLabel(state.selectedDate)} (${weekdayLabel(state.selectedDate)})`;
@@ -1317,716 +1537,118 @@
               <div class="w-12 h-12 rounded-full bg-[#fff0f4] text-[#d95d7e] mx-auto flex items-center justify-center">
                 <i data-lucide="calendar-heart" class="w-6 h-6"></i>
               </div>
-              <p class="text-sm font-bold text-[#3e302e]">這天目前沒有安排行程</p>
-              <p class="text-xs text-[#826f6c]">你可以在左側上傳通知單、貼上文字整理，或手動新增行程。</p>
-            </div>
-          `;
+              <p class="text-sm font-bold text-[#3e302e]">目前沒有待辦行程</p>
+              <p class="text-xs text-[#826f6c]">可點上方「上傳 / 新增」加入新行程或每週固定課程。</p>
+            </div>`;
           return;
         }
 
         const grouped = {};
-        events.forEach((e) => {
-          if (!grouped[e.date]) grouped[e.date] = [];
-          grouped[e.date].push(e);
-        });
-
+        events.forEach((e) => { if (!grouped[e.date]) grouped[e.date] = []; grouped[e.date].push(e); });
         Object.keys(grouped).sort().forEach((dateStr) => {
           const dayEvents = grouped[dateStr];
-          const groupCard = document.createElement("div");
-          groupCard.className = "watercolor-card rounded-3xl overflow-hidden";
-
+          const holiday = state.displayPrefs.holidays ? TW_HOLIDAYS[dateStr] : null;
+          const card = document.createElement("div");
+          card.className = "watercolor-card rounded-3xl overflow-hidden";
           const header = document.createElement("div");
           header.className = "px-4 sm:px-5 py-3 bg-[#fff6f8] border-b border-[#f2dfe4] flex items-center justify-between";
           header.innerHTML = `
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-[#f67c9b] text-white text-xs font-extrabold">${shortDateLabel(dateStr)}</span>
               <span class="text-xs font-bold text-[#5b4846]">${weekdayLabel(dateStr)}</span>
               ${dateStr === TODAY_STR ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#fff0c8] text-[#9b6a14]">今天</span>' : ""}
+              ${holiday ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#ffe4e8] text-[#c73c58]">${escapeHtml(holiday.name)}</span>` : ""}
             </div>
-            <span class="text-[11px] font-semibold text-[#9c8480]">${dayEvents.length} 筆</span>
-          `;
-          groupCard.appendChild(header);
-
+            <span class="text-[11px] font-semibold text-[#9c8480]">${dayEvents.length} 筆</span>`;
+          card.appendChild(header);
           const body = document.createElement("div");
           body.className = "divide-y divide-[#f5e7ea]";
-
-          dayEvents.forEach((evt) => {
-            const k = memberTheme(getMemberById(evt.kid));
-            const row = document.createElement("div");
-            row.className = `p-4 sm:px-5 flex items-start gap-3 transition ${evt.done ? "opacity-60 bg-[#fcf9f9]" : "hover:bg-[#fffcfd]"}`;
-            const mapUrl = evt.location
-              ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(evt.location)}`
-              : "";
-
-            row.innerHTML = `
-              <button type="button" data-action="toggle" data-id="${evt.id}" title="標記完成" class="mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition" style="border-color:${k.color};background:${evt.done ? k.color : "#fff"}">
-                ${evt.done ? '<i data-lucide="check" class="w-3 h-3 text-white"></i>' : ""}
-              </button>
-
-              <div class="flex-1 min-w-0 space-y-1.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-extrabold tabular-nums text-[#3e302e]">${escapeHtml(formatTimeRange(evt))}</span>
-                  ${k.name ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border" style="background:${k.bg};border-color:${k.border};color:${k.text}">
-                    <span class="w-1.5 h-1.5 rounded-full" style="background:${k.color}"></span>
-                    ${escapeHtml(k.name)}
-                  </span>` : ""}
-                </div>
-
-                <p class="text-[15px] font-extrabold text-[#3e302e] leading-snug tracking-tight ${evt.done ? "line-through" : ""}">${escapeHtml(evt.title)}</p>
-
-                ${evt.location ? `
-                  <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-[#6e5d5a] hover:text-[#d95d7e] transition">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#d95d7e] shrink-0"></i>
-                    <span class="underline decoration-[#e8ccd3] underline-offset-2">${escapeHtml(evt.location)}</span>
-                  </a>
-                ` : ""}
-
-                ${evt.notes ? `
-                  <div class="rounded-2xl bg-[#fffaf0] border border-[#f2dca2] px-3.5 py-2.5 text-xs text-[#5d4618] space-y-1">
-                    <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-[#a06a11] pb-0.5">
-                      <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-[#d4951f] shrink-0"></i>
-                      <span>內容與注意事項</span>
-                    </div>
-                    <div class="space-y-1">${formatNotesHtml(evt.notes)}</div>
-                  </div>
-                ` : ""}
-              </div>
-
-              <div class="flex flex-col gap-1 shrink-0">
-                <button type="button" data-action="edit" data-id="${evt.id}" title="編輯" class="w-8 h-8 rounded-full text-[#9c8480] hover:bg-[#fff0f4] hover:text-[#d95d7e] flex items-center justify-center transition">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                </button>
-                <button type="button" data-action="delete" data-id="${evt.id}" title="刪除" class="w-8 h-8 rounded-full text-[#9c8480] hover:bg-[#ffe9ee] hover:text-[#d94a6a] flex items-center justify-center transition">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            `;
-            body.appendChild(row);
-          });
-
-          groupCard.appendChild(body);
-          container.appendChild(groupCard);
+          dayEvents.forEach((evt) => body.appendChild(buildEventRow(evt)));
+          card.appendChild(body);
+          container.appendChild(card);
         });
       }
 
-      // --------- Settings Members List ---------
-      function renderSettingsMembers() {
-        const list = document.getElementById("settingsMembersList");
+      function renderArchiveZone(done, expired) {
+        const total = done.length + expired.length;
+        document.getElementById("archiveCountBadge").textContent = String(total);
+        document.querySelectorAll(".archive-tab").forEach((btn) => {
+          const t = btn.getAttribute("data-archive-tab");
+          btn.textContent = t === "done" ? `已完成 (${done.length})` : `已過期 (${expired.length})`;
+          btn.className = state.archiveTab === t
+            ? "archive-tab px-3 py-1 rounded-full text-xs font-bold bg-white text-[#5b4846] shadow-sm transition"
+            : "archive-tab px-3 py-1 rounded-full text-xs font-semibold text-[#8c7774] transition";
+        });
+
+        const list = document.getElementById("archiveList");
         list.innerHTML = "";
-        if (state.members.length === 0) {
-          list.innerHTML = '<p class="text-[11px] text-[#9c8480] py-1">目前尚未新增任何成員標籤，可在下方輸入名稱自由新增。</p>';
+        const items = state.archiveTab === "done" ? done : expired;
+        if (items.length === 0) {
+          list.innerHTML = `<p class="text-xs text-[#9c8480] text-center py-4">目前沒有${state.archiveTab === "done" ? "已完成" : "已過期"}的行程。</p>`;
+          return;
         }
-        state.members.forEach((m) => {
-          const row = document.createElement("div");
-          row.className = "flex items-center gap-2";
-          row.innerHTML = `
-            <input type="color" data-member-color="${m.id}" value="${escapeHtml(m.color)}" class="w-8 h-8 rounded-full border border-[#eed4da] bg-white p-0.5 cursor-pointer shrink-0" />
-            <input type="text" maxlength="12" data-member-name="${m.id}" value="${escapeHtml(m.name)}" class="input-pill flex-1 rounded-full px-3 py-1.5 text-xs" />
-            <button type="button" data-member-del="${m.id}" title="刪除此標籤" class="w-8 h-8 rounded-full text-[#a68c89] hover:bg-[#ffe9ee] hover:text-[#d94a6a] flex items-center justify-center shrink-0">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+        items.forEach((evt) => {
+          const k = memberTheme(getMemberById(evt.kid));
+          const card = document.createElement("div");
+          card.className = "rounded-2xl bg-white border border-[#efe2e0] p-3 flex items-start gap-2.5";
+          card.innerHTML = `
+            <button type="button" data-action="toggle" data-id="${evt.id}" title="${evt.done ? "還原為未完成" : "標記完成"}" class="mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0" style="border-color:${k.color};background:${evt.done ? k.color : "#fff"}">
+              ${evt.done ? '<i data-lucide="check" class="w-3 h-3 text-white"></i>' : ""}
             </button>
-          `;
-          list.appendChild(row);
-        });
-        refreshIcons();
-      }
-
-      function addMember(name, color) {
-        const clean = name.trim();
-        if (!clean) {
-          showToast("請先輸入名稱");
-          return null;
-        }
-        const newColor = color || COLOR_PALETTE[state.members.length % COLOR_PALETTE.length];
-        const m = { id: uid("m"), name: clean, color: newColor };
-        state.members.push(m);
-        saveState();
-        renderAll();
-        renderSettingsMembers();
-        showToast(`已新增成員標籤「${clean}」`);
-        return m;
-      }
-
-      // --------- Upload Queue ---------
-      function addFilesToQueue(fileList) {
-        const files = Array.from(fileList || []);
-        files.forEach((file) => {
-          uploadQueue.push({
-            id: uid("f"),
-            name: file.name,
-            type: file.type || "",
-            size: file.size,
-            file,
-            memberId: "",
-            previewUrl: file.type.startsWith("image/") ? URL.createObjectURL(file) : null
-          });
-        });
-        renderUploadQueue();
-        if (files.length > 0) showToast(`已加入 ${files.length} 個檔案，按下「整理成行程表」開始解析`);
-      }
-
-      function renderUploadQueue() {
-        const wrap = document.getElementById("uploadQueueWrap");
-        const count = document.getElementById("uploadQueueCount");
-        const list = document.getElementById("uploadQueueList");
-        if (uploadQueue.length === 0) {
-          wrap.classList.add("hidden");
-          list.innerHTML = "";
-          return;
-        }
-        wrap.classList.remove("hidden");
-        count.textContent = `已加入 ${uploadQueue.length} 個檔案`;
-        list.innerHTML = "";
-        uploadQueue.forEach((item) => {
-          const row = document.createElement("div");
-          row.className = "flex flex-col gap-2 p-2.5 rounded-2xl bg-[#fff8fa] border border-[#f0dce1]";
-          const thumb = item.previewUrl
-            ? `<img src="${item.previewUrl}" alt="${escapeHtml(item.name)}" class="w-10 h-10 rounded-xl object-cover shrink-0 border border-[#f0d8de]" />`
-            : `<div class="w-10 h-10 rounded-xl bg-[#fff0f4] text-[#d95d7e] flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></div>`;
-
-          const memberOpts = state.members
-            .map((m) => `<option value="${escapeHtml(m.id)}" ${item.memberId === m.id ? "selected" : ""}>${escapeHtml(m.name)}</option>`)
-            .join("");
-
-          const selectorHtml = state.members.length > 0
-            ? `<div class="flex items-center gap-2 pl-0.5">
-                 <span class="text-[11px] font-semibold text-[#826f6c] shrink-0">這是誰的：</span>
-                 <select data-file-member="${item.id}" class="input-pill flex-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-[#3e302e] bg-white">
-                   <option value="" ${!item.memberId ? "selected" : ""}>未指定（自動判斷）</option>
-                   ${memberOpts}
-                 </select>
-               </div>`
-            : `<div class="flex items-center justify-between gap-2 pl-0.5">
-                 <span class="text-[11px] text-[#9c8480]">尚未建立成員名稱</span>
-                 <button type="button" data-quick-open-settings="1" class="text-[11px] font-bold text-[#d95d7e] hover:underline">+ 去新增成員</button>
-               </div>`;
-
-          row.innerHTML = `
-            <div class="flex items-center gap-2.5">
-              ${thumb}
-              <div class="min-w-0 flex-1">
-                <p class="text-xs font-semibold truncate text-[#3e302e]">${escapeHtml(item.name)}</p>
-                <p class="text-[10px] text-[#9c8480]">${(item.size / 1024).toFixed(1)} KB</p>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#8c7774]">
+                <span class="font-bold">${shortDateLabel(evt.date)} (${weekdayLabel(evt.date)})</span>
+                <span class="tabular-nums">${escapeHtml(formatTimeRange(evt))}</span>
+                ${k.name ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold" style="background:${k.bg};color:${k.text}">${escapeHtml(k.name)}</span>` : ""}
               </div>
-              <button type="button" data-remove-file="${item.id}" class="w-7 h-7 rounded-full hover:bg-[#ffe4ec] text-[#9c8480] hover:text-[#d95d7e] flex items-center justify-center shrink-0">
-                <i data-lucide="x" class="w-3.5 h-3.5"></i>
-              </button>
+              <p class="text-sm font-bold text-[#5b4846] ${evt.done ? "line-through opacity-70" : ""}">${escapeHtml(evt.title)}</p>
             </div>
-            ${selectorHtml}
-          `;
-          list.appendChild(row);
-        });
-        refreshIcons();
-      }
-
-      function setAiStatus(kind, htmlMsg) {
-        const box = document.getElementById("aiStatusBox");
-        box.classList.remove("hidden");
-        if (kind === "error") {
-          box.className = "rounded-2xl p-3 text-xs leading-relaxed border bg-[#fff1f3] border-[#f6b8c4] text-[#b43c59]";
-        } else if (kind === "warn") {
-          box.className = "rounded-2xl p-3 text-xs leading-relaxed border bg-[#fff9e8] border-[#f3d997] text-[#7c5815]";
-        } else {
-          box.className = "rounded-2xl p-3 text-xs leading-relaxed border bg-[#edf8f4] border-[#b7dfd2] text-[#266954]";
-        }
-        box.innerHTML = htmlMsg;
-        refreshIcons();
-      }
-
-      // --------- Smart Local Text Parser ---------
-      function parseScheduleText(rawText) {
-        const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-        const results = [];
-        const sharedMem = state.members.find((m) => m.isShared) || state.members[0];
-
-        lines.forEach((line) => {
-          let startDate = null;
-          let endDate = null;
-          let cleaned = line;
-
-          const rangeRe = /(\d{1,2})\s*[\/月]\s*(\d{1,2})\s*日?\s*[-~～至到]\s*(?:(\d{1,2})\s*[\/月]\s*)?(\d{1,2})\s*日?/;
-          const singleRe = /(\d{1,2})\s*[\/月]\s*(\d{1,2})\s*日?/;
-
-          const rm = cleaned.match(rangeRe);
-          if (rm) {
-            const m1 = parseInt(rm[1], 10);
-            const d1 = parseInt(rm[2], 10);
-            const m2 = rm[3] ? parseInt(rm[3], 10) : m1;
-            const d2 = parseInt(rm[4], 10);
-            if (m1 >= 1 && m1 <= 12 && d1 >= 1 && d1 <= 31) {
-              startDate = formatDateStr(state.year, m1 - 1, d1);
-              endDate = formatDateStr(state.year, m2 - 1, d2);
-              cleaned = cleaned.replace(rm[0], " ");
-            }
-          } else {
-            const sm = cleaned.match(singleRe);
-            if (sm) {
-              const m1 = parseInt(sm[1], 10);
-              const d1 = parseInt(sm[2], 10);
-              if (m1 >= 1 && m1 <= 12 && d1 >= 1 && d1 <= 31) {
-                startDate = formatDateStr(state.year, m1 - 1, d1);
-                endDate = startDate;
-                cleaned = cleaned.replace(sm[0], " ");
-              }
-            }
-          }
-
-          if (!startDate) return;
-
-          let time = "09:00";
-          let endTime = "";
-          const trm = cleaned.match(/(上午|下午|晚上)?\s*(\d{1,2})[:：點](\d{2})?\s*[-~～至到]\s*(上午|下午|晚上)?\s*(\d{1,2})[:：點](\d{2})?/);
-          if (trm) {
-            let sh = parseInt(trm[2], 10);
-            const sm = trm[3] ? parseInt(trm[3], 10) : 0;
-            let eh = parseInt(trm[5], 10);
-            const em = trm[6] ? parseInt(trm[6], 10) : 0;
-            if ((trm[1] === "下午" || trm[1] === "晚上") && sh < 12) sh += 12;
-            if ((trm[4] === "下午" || trm[4] === "晚上" || ((trm[1] === "下午" || trm[1] === "晚上") && eh < sh)) && eh < 12) eh += 12;
-            time = `${pad2(sh)}:${pad2(sm)}`;
-            endTime = `${pad2(eh)}:${pad2(em)}`;
-            cleaned = cleaned.replace(trm[0], " ");
-          } else {
-            const tm = cleaned.match(/(上午|下午|晚上)?\s*(\d{1,2})[:：點](\d{2})?/);
-            if (tm) {
-              let hr = parseInt(tm[2], 10);
-              const min = tm[3] ? parseInt(tm[3], 10) : 0;
-              if ((tm[1] === "下午" || tm[1] === "晚上") && hr < 12) hr += 12;
-              if (hr >= 0 && hr <= 23 && min >= 0 && min <= 59) {
-                time = `${pad2(hr)}:${pad2(min)}`;
-                cleaned = cleaned.replace(tm[0], " ");
-              }
-            }
-          }
-
-          let kid = "";
-          for (const m of state.members) {
-            if (m.name && cleaned.includes(m.name)) {
-              kid = m.id;
-              cleaned = cleaned.replace(m.name, " ");
-              break;
-            }
-          }
-
-          let notes = "";
-          const noteMatch = cleaned.match(/(?:注意(?:事項)?|備註|提醒|攜帶|請帶|記得帶)[：:\s]*([^；;]+)/);
-          if (noteMatch) {
-            notes = noteMatch[1].trim();
-            cleaned = cleaned.replace(noteMatch[0], " ");
-          }
-
-          let location = "";
-          const locMatch = cleaned.match(/(?:地點|場地|地址)[：:\s]*([^\s，,；;]+)/);
-          if (locMatch) {
-            location = locMatch[1].trim();
-            cleaned = cleaned.replace(locMatch[0], " ");
-          }
-
-          const title = cleaned.replace(/[，,；;：:|\-]+/g, " ").replace(/\s+/g, " ").trim() || "學校活動";
-          const dates = expandDateRange(startDate, endDate);
-          dates.forEach((d, idx) => {
-            results.push({
-              id: uid(),
-              date: d,
-              time,
-              endTime,
-              title: dates.length > 1 ? `${title}（第${idx + 1}天）` : title,
-              kid,
-              location,
-              notes,
-              done: false
-            });
-          });
-        });
-
-        return results;
-      }
-
-      // --------- Optional Real Gemini API Integration ---------
-      function fetchWithTimeout(url, options, timeoutMs) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
-        return fetch(url, { ...(options || {}), signal: controller.signal })
-          .finally(() => clearTimeout(timer));
-      }
-
-      function fileToBase64(file) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-action="edit" data-id="${evt.id}" class="w-7 h-7 rounded-full text-[#9c8480] hover:bg-[#fff0f4] hover:text-[#d95d7e] flex items-center justify-center"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-action="delete" data-id="${evt.id}" class="w-7 h-7 rounded-full text-[#9c8480] hover:bg-[#ffe9ee] hover:text-[#d94a6a] flex items-center justify-center"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>`;
+          list.appendChild(card);
         });
       }
 
-      // Compress image photos to <= 1200px JPEG for super-fast mobile AI upload
-      function compressImageToBase64(file, maxDim = 1200, quality = 0.82) {
-        return new Promise((resolve) => {
-          if (!file.type.startsWith("image/")) {
-            fileToBase64(file).then((b64) => resolve({ b64, mimeType: file.type || "application/octet-stream" }));
-            return;
-          }
-          const img = new Image();
-          const url = URL.createObjectURL(file);
-          img.onload = () => {
-            try {
-              let { width, height } = img;
-              if (width > maxDim || height > maxDim) {
-                const ratio = Math.min(maxDim / width, maxDim / height);
-                width = Math.round(width * ratio);
-                height = Math.round(height * ratio);
-              }
-              const canvas = document.createElement("canvas");
-              canvas.width = width;
-              canvas.height = height;
-              const ctx = canvas.getContext("2d");
-              ctx.drawImage(img, 0, 0, width, height);
-              const dataUrl = canvas.toDataURL("image/jpeg", quality);
-              URL.revokeObjectURL(url);
-              resolve({ b64: dataUrl.split(",")[1] || "", mimeType: "image/jpeg" });
-            } catch {
-              URL.revokeObjectURL(url);
-              fileToBase64(file).then((b64) => resolve({ b64, mimeType: file.type || "image/jpeg" }));
-            }
-          };
-          img.onerror = () => {
-            URL.revokeObjectURL(url);
-            fileToBase64(file).then((b64) => resolve({ b64, mimeType: file.type || "image/jpeg" }));
-          };
-          img.src = url;
-        });
-      }
-
-      async function getAvailableFlashModels(apiKey) {
-        const defaults = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-lite-latest", "gemini-flash-latest"];
-        try {
-          const resp = await fetchWithTimeout(
-            `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
-            {},
-            5000
-          );
-          if (!resp.ok) return defaults;
-          const data = await resp.json();
-          const candidates = (data.models || [])
-            .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
-            .map((m) => String(m.name || "").replace(/^models\//, ""))
-            .filter((name) => /gemini/i.test(name) && /flash/i.test(name) && !/tts|image|audio|exp|embed|2\.0|2\.5/i.test(name));
-
-          if (candidates.length === 0) return defaults;
-          candidates.sort((a, b) => {
-            const rank = (x) => {
-              if (x === "gemini-3.5-flash-lite") return 1000;
-              if (x === "gemini-3.8-flash") return 999;
-              if (x.includes("flash-lite")) return 900;
-              return 800;
-            };
-            const rDiff = rank(b) - rank(a);
-            if (rDiff !== 0) return rDiff;
-            const va = (a.match(/(\d+(?:\.\d+)?)/) || [0, "0"])[1];
-            const vb = (b.match(/(\d+(?:\.\d+)?)/) || [0, "0"])[1];
-            return parseFloat(vb) - parseFloat(va);
-          });
-          return Array.from(new Set([...candidates.slice(0, 3), ...defaults])).slice(0, 4);
-        } catch {
-          return defaults;
-        }
-      }
-
-      async function callGeminiParse(apiKey, textContent, files, onProgress) {
-        if (onProgress) onProgress("正在準備檔案與壓縮圖片…");
-        const memberGuide = state.members.length > 0 ? state.members.map((m) => `${m.name}（id: "${m.id}"）`).join("、") : "目前未設定成員，kid 請填寫空字串";
-        const parts = [{
-          text: `請快速分析以下通知單、課表、海報、截圖或 PDF，抽出所有行程並回傳純 JSON 陣列（勿加 markdown 標記）。
-今天日期是 ${TODAY_STR}（現在是 ${state.year} 年 12 月）。
-規則：
-1. 若只有月/日（例如 1/25-1/29）且月份早於本月，年份自動推算為明年（2027-01-25 至 2027-01-29）。
-2. 連續多天課程請展開為每一天一筆。
-3. 成員標籤：${memberGuide}。沒指定時 kid 填 ""。
-4. 時段細項、費用、開班條件、名額上限、對象限制與注意事項請整理進 notes，並且「每一項獨立換行（使用 \n 分隔）」，不要全部擠成同一行。
-5. 若海報或文字有起迄時間（例如 13:00-16:30），務必同時填入 time（"13:00"）與 endTime（"16:30"）；若無結束時間則 endTime 填 ""。
-格式：[{"date":"YYYY-MM-DD","time":"HH:MM","endTime":"HH:MM","title":"行程標題","kid":"","location":"","notes":""}]
-${textContent ? `
-補充文字：
-${textContent}` : ""}`
-        }];
-
-        for (const item of files) {
-          const chosenMem = item.memberId ? getMemberById(item.memberId) : null;
-          if (chosenMem) {
-            parts.push({ text: "\n（以下檔案「" + item.name + "」的行程明確屬於成員「" + chosenMem.name + "」，請將其 kid 填寫為 \"" + chosenMem.id + "\"）" });
-          }
-          if (item.type.startsWith("image/")) {
-            const { b64, mimeType } = await compressImageToBase64(item.file, 1200, 0.82);
-            parts.push({ inlineData: { mimeType, data: b64 } });
-          } else if (item.type === "application/pdf" || item.name.toLowerCase().endsWith(".pdf")) {
-            const b64 = await fileToBase64(item.file);
-            parts.push({ inlineData: { mimeType: "application/pdf", data: b64 } });
-          } else if (item.type.startsWith("text/") || item.name.toLowerCase().endsWith(".txt")) {
-            parts.push({ text: `
-檔案 ${item.name} 內容：
-${await item.file.text()}` });
-          }
-        }
-
-        if (onProgress) onProgress("正在尋找最快的 AI 模型…");
-        const models = await getAvailableFlashModels(apiKey);
-        let lastErr = null;
-
-        for (let idx = 0; idx < models.length; idx++) {
-          const model = models[idx];
-          if (onProgress) onProgress(`正在用 ${model} 辨識內容…（${idx + 1}/${models.length}，單次最多等 15 秒）`);
-          try {
-            const resp = await fetchWithTimeout(
-              `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  contents: [{ parts }],
-                  generationConfig: {
-                    responseMimeType: "application/json",
-                    temperature: 0.1
-                  }
-                })
-              },
-              15000
-            );
-            if (!resp.ok) {
-              const errData = await resp.json().catch(() => ({}));
-              throw new Error(errData?.error?.message || `HTTP ${resp.status}`);
-            }
-            const data = await resp.json();
-            const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
-            const cleaned = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-            const parsed = JSON.parse(cleaned);
-            if (Array.isArray(parsed)) return { events: parsed, model };
-            throw new Error("AI 回傳格式無法解析為行程清單");
-          } catch (e) {
-            const msg = (e && e.message) ? String(e.message) : "";
-            const suggestedMatch = msg.match(/use\s+models\/([a-zA-Z0-9._-]+)/i);
-            if (suggestedMatch && suggestedMatch[1] && !models.includes(suggestedMatch[1])) {
-              models.splice(idx + 1, 0, suggestedMatch[1]);
-            }
-            if (e && e.name === "AbortError") {
-              lastErr = new Error(`${model} 連線逾時（超過 15 秒）`);
-            } else {
-              lastErr = e;
-            }
-          }
-        }
-        throw lastErr || new Error("AI 服務目前忙碌，請稍後再試");
-      }
-
-      async function handleOrganizeAi() {
-        const pasteText = document.getElementById("pasteInput").value.trim();
-        const btn = document.getElementById("btnOrganizeAi");
-
-        if (uploadQueue.length === 0 && !pasteText) {
-          document.getElementById("pasteAreaWrap").classList.remove("hidden");
-          document.getElementById("pasteChevron").style.transform = "rotate(180deg)";
-          setAiStatus("warn", "請先選擇照片、PDF、拍照，或在上方貼上通知單文字，再按「整理成行程表」。也可以直接點「代入學校通知單範例文字試試看」！");
-          return;
-        }
-
-        btn.disabled = true;
-        btn.innerHTML = '<i data-lucide="loader-circle" class="w-4 h-4 spin-slow"></i><span>正在智慧整理中...</span>';
-        refreshIcons();
-
-        try {
-          if (state.apiKey && state.apiKey.trim()) {
-            const { events: aiEvents, model } = await callGeminiParse(
-              state.apiKey.trim(),
-              pasteText,
-              uploadQueue,
-              (statusMsg) => {
-                setAiStatus("warn", `<span class="inline-flex items-center gap-1.5"><i data-lucide="loader-circle" class="w-3.5 h-3.5 spin-slow"></i>${escapeHtml(statusMsg)}</span>`);
-              }
-            );
-            const selectedMemberIds = Array.from(new Set(uploadQueue.map((f) => f.memberId).filter(Boolean)));
-            const uniformSelectedId = selectedMemberIds.length === 1 && uploadQueue.every((f) => f.memberId === selectedMemberIds[0]) ? selectedMemberIds[0] : "";
-            const fallbackId = uniformSelectedId || "";
-            const normalized = aiEvents
-              .filter((e) => e && e.date && e.title)
-              .map((e) => ({
-                id: uid(),
-                date: String(e.date).slice(0, 10),
-                time: e.time ? String(e.time).slice(0, 5) : "09:00",
-                endTime: e.endTime ? String(e.endTime).slice(0, 5) : "",
-                title: String(e.title),
-                kid: uniformSelectedId || (state.members.some((m) => m.id === e.kid) ? e.kid : fallbackId),
-                location: e.location ? String(e.location) : "",
-                notes: e.notes ? String(e.notes) : "",
-                done: false
-              }));
-
-            if (normalized.length === 0) {
-              setAiStatus("warn", "AI 沒有從檔案中辨識出具體日期與行程，請確認檔案是否清晰，或手動補充。");
-            } else {
-              state.events.push(...normalized);
-              const firstDt = new Date(normalized[0].date + "T00:00:00");
-              if (!isNaN(firstDt.getTime())) {
-                state.year = firstDt.getFullYear();
-                state.month = firstDt.getMonth();
-              }
-              state.selectedDate = null;
-              uploadQueue = [];
-              document.getElementById("pasteInput").value = "";
-              renderUploadQueue();
-              saveState();
-              renderAll();
-              setAiStatus("ok", `<div class="flex flex-wrap items-center justify-between gap-2"><span>已透過 <strong>${model}</strong> 成功整理出 <strong>${normalized.length} 筆行程</strong>並排入行事曆！</span><button type="button" onclick="window.__goScheduleTab()" class="px-3 py-1 rounded-full bg-[#2f7a64] text-white font-bold text-[11px] hover:opacity-90">查看日曆 →</button></div>`);
-              showToast(`已新增 ${normalized.length} 筆 AI 整理行程`);
-            }
-            return;
-          }
-
-          let combinedText = pasteText;
-          let hasMedia = false;
-          for (const item of uploadQueue) {
-            if (item.type.startsWith("text/") || item.name.toLowerCase().endsWith(".txt")) {
-              combinedText += "\n" + (await item.file.text());
-            } else {
-              hasMedia = true;
-            }
-          }
-
-          const parsed = combinedText ? parseScheduleText(combinedText) : [];
-          if (parsed.length > 0) {
-            state.events.push(...parsed);
-            const firstDt = new Date(parsed[0].date + "T00:00:00");
-            if (!isNaN(firstDt.getTime())) {
-              state.year = firstDt.getFullYear();
-              state.month = firstDt.getMonth();
-            }
-            state.selectedDate = null;
-            document.getElementById("pasteInput").value = "";
-            if (!hasMedia) {
-              uploadQueue = [];
-              renderUploadQueue();
-            }
-            saveState();
-            renderAll();
-            setAiStatus(
-              "ok",
-              `本機智慧解析完成！已自動新增 <strong>${parsed.length} 筆行程</strong>。${
-                hasMedia ? "<br/>提醒：已上傳的照片／PDF 需在右上角「設定」填入 Gemini API Key 才能直接辨識圖片文字。" : ""
-              }`
-            );
-            showToast(`成功排入 ${parsed.length} 筆行程！`);
-          } else if (hasMedia) {
-            setAiStatus(
-              "warn",
-              `已收到你的照片／PDF 檔案。目前尚未設定 <strong>Gemini API Key</strong>，瀏覽器無法直接讀取圖片與 PDF 內的文字。<br/>你可以點右上角「設定」填入自己的 Gemini API Key 開啟自動辨識，或先貼上文字排程。`
-            );
-          } else {
-            setAiStatus("warn", "沒有偵測到明確的日期（例如 12/1、12/1-12/5 或 12月3日）。請確認文字中包含日期後再試一次。");
-          }
-        } catch (err) {
-          setAiStatus("error", `AI 整理失敗：${escapeHtml(err.message || "網路或額度錯誤，請稍後再試")}。系統已嘗試備援模型，你也可以改用文字貼上或手動新增。`);
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = '<i id="aiBtnIcon" data-lucide="sparkles" class="w-4 h-4"></i><span id="aiBtnLabel">整理成行程表</span>';
-          refreshIcons();
-        }
-      }
-
-      // --------- Export .ics ---------
-      function exportIcs() {
-        if (state.events.length === 0) {
-          showToast("目前沒有可匯出的行程");
-          return;
-        }
-        const lines = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//HomeCalendarApp//ZH-TW",
-          "CALSCALE:GREGORIAN",
-          `X-WR-CALNAME:Home Calendar - ${state.planTitle}`
-        ];
-        state.events.forEach((evt) => {
-          const dClean = evt.date.replace(/-/g, "");
-          const tParts = (evt.time || "09:00").split(":");
-          const sh = pad2(parseInt(tParts[0] || "9", 10));
-          const sm = pad2(parseInt(tParts[1] || "0", 10));
-          const eParts = evt.endTime ? evt.endTime.split(":") : null;
-          const eh = eParts ? pad2(parseInt(eParts[0] || sh, 10)) : pad2(Math.min(23, parseInt(sh, 10) + 1));
-          const em = eParts ? pad2(parseInt(eParts[1] || "0", 10)) : sm;
-          const memberName = getMemberById(evt.kid)?.name || "";
-          lines.push("BEGIN:VEVENT");
-          lines.push(`UID:${evt.id}@home-calendar`);
-          lines.push(`DTSTART:${dClean}T${sh}${sm}00`);
-          lines.push(`DTEND:${dClean}T${eh}${em}00`);
-          lines.push(`SUMMARY:${memberName ? "[" + memberName + "] " : ""}${evt.title}`);
-          if (evt.location) lines.push(`LOCATION:${evt.location}`);
-          if (evt.notes) lines.push(`DESCRIPTION:${evt.notes.replace(/\n/g, "\\n")}`);
-          lines.push("END:VEVENT");
-        });
-        lines.push("END:VCALENDAR");
-        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `Home_Calendar.ics`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("已下載 .ics 檔，可匯入 Google 或 Apple 行事曆");
-      }
-
-      // --------- Edit Modal ---------
-      let activeDetailDate = "";
-
+      // --------- Day Detail Modal ---------
       function openDayDetailModal(dateStr) {
         activeDetailDate = dateStr;
-        const events = getFilteredEvents().filter((e) => e.date === dateStr);
-        document.getElementById("dayDetailTitle").textContent = `${shortDateLabel(dateStr)}（${weekdayLabel(dateStr)}）`;
-        document.getElementById("dayDetailSub").textContent = events.length > 0 ? `共 ${events.length} 筆行程` : "這天目前沒有安排行程";
+        const holiday = TW_HOLIDAYS[dateStr];
+        const solarTerm = SOLAR_TERMS[dateStr];
+        const lunar = getLunarInfo(dateStr);
 
+        document.getElementById("dayDetailTitle").textContent = `${shortDateLabel(dateStr)}（${weekdayLabel(dateStr)}）`;
+        const hBadge = document.getElementById("dayDetailHoliday");
+        if (holiday) { hBadge.textContent = holiday.name; hBadge.classList.remove("hidden"); }
+        else hBadge.classList.add("hidden");
+
+        document.getElementById("dayDetailLunar").textContent =
+          `農曆 ${lunar.full}${solarTerm ? ` · 節氣：${solarTerm}` : ""}`;
+
+        const meta = document.getElementById("dayDetailMeta");
+        const metaLines = [];
+        if (state.displayPrefs.gods && lunar.gods.length > 0) {
+          metaLines.push(`<div><span class="font-extrabold text-[#a06814]">神明誕辰：</span>${lunar.gods.map(escapeHtml).join("、")}</div>`);
+        }
+        if (state.displayPrefs.almanac) {
+          metaLines.push(`<div class="flex flex-wrap gap-x-3 gap-y-0.5"><span><span class="font-extrabold text-[#267359]">宜：</span>${escapeHtml(lunar.jianchu.yi)}</span><span><span class="font-extrabold text-[#b83d55]">忌：</span>${escapeHtml(lunar.jianchu.ji)}</span><span class="text-[10px] text-[#9c8480]">(${lunar.jianchu.name}·民俗參考)</span></div>`);
+        }
+        if (metaLines.length > 0) { meta.innerHTML = metaLines.join(""); meta.classList.remove("hidden"); }
+        else meta.classList.add("hidden");
+
+        const events = getFilteredAllEvents().filter((e) => e.date === dateStr);
         const body = document.getElementById("dayDetailBody");
         body.innerHTML = "";
-
         if (events.length === 0) {
-          body.innerHTML = '<div class="p-8 text-center text-xs text-[#826f6c]">這天尚未排定行程，點左下角「新增這天行程」即可建立。</div>';
+          body.innerHTML = '<div class="p-8 text-center text-xs text-[#826f6c]">這天目前沒有安排行程，點左下角「新增這天行程」即可建立。</div>';
         } else {
-          events.forEach((evt) => {
-            const k = memberTheme(getMemberById(evt.kid));
-            const mapUrl = evt.location
-              ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(evt.location)}`
-              : "";
-            const row = document.createElement("div");
-            row.className = `p-4 flex items-start gap-3 ${evt.done ? "opacity-60 bg-[#fcf9f9]" : ""}`;
-            row.innerHTML = `
-              <button type="button" data-detail-action="toggle" data-id="${evt.id}" title="標記完成" class="mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition" style="border-color:${k.color};background:${evt.done ? k.color : "#fff"}">
-                ${evt.done ? '<i data-lucide="check" class="w-3 h-3 text-white"></i>' : ""}
-              </button>
-              <div class="flex-1 min-w-0 space-y-1.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-extrabold tabular-nums text-[#d95d7e] bg-[#fff0f4] px-2 py-0.5 rounded-full">${escapeHtml(formatTimeRange(evt))}</span>
-                  ${k.name ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border" style="background:${k.bg};border-color:${k.border};color:${k.text}"><span class="w-1.5 h-1.5 rounded-full" style="background:${k.color}"></span>${escapeHtml(k.name)}</span>` : ""}
-                </div>
-                <p class="text-[15px] font-extrabold text-[#3e302e] leading-snug tracking-tight ${evt.done ? "line-through" : ""}">${escapeHtml(evt.title)}</p>
-                ${evt.location ? `<a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-[#6e5d5a] hover:text-[#d95d7e]"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#d95d7e] shrink-0"></i><span class="underline decoration-[#e8ccd3]">${escapeHtml(evt.location)}</span></a>` : ""}
-                ${evt.notes ? `<div class="rounded-2xl bg-[#fffaf0] border border-[#f2dca2] px-3.5 py-2.5 text-xs text-[#5d4618] space-y-1"><div class="flex items-center gap-1.5 text-[11px] font-extrabold text-[#a06a11] pb-0.5"><i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-[#d4951f] shrink-0"></i><span>內容與注意事項</span></div><div class="space-y-1">${formatNotesHtml(evt.notes)}</div></div>` : ""}
-              </div>
-              <div class="flex flex-col gap-1 shrink-0">
-                <button type="button" data-detail-action="edit" data-id="${evt.id}" title="編輯" class="w-8 h-8 rounded-full text-[#9c8480] hover:bg-[#fff0f4] hover:text-[#d95d7e] flex items-center justify-center">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                </button>
-                <button type="button" data-detail-action="delete" data-id="${evt.id}" title="刪除" class="w-8 h-8 rounded-full text-[#9c8480] hover:bg-[#ffe9ee] hover:text-[#d94a6a] flex items-center justify-center">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            `;
-            body.appendChild(row);
-          });
+          events.forEach((evt) => body.appendChild(buildEventRow(evt)));
         }
-
         document.getElementById("dayDetailModal").classList.remove("hidden");
         refreshIcons();
       }
-
-      function closeDayDetailModal() {
-        document.getElementById("dayDetailModal").classList.add("hidden");
-      }
+      function closeDayDetailModal() { document.getElementById("dayDetailModal").classList.add("hidden"); }
 
       function openEditModal(id) {
         const evt = state.events.find((e) => e.id === id);
@@ -2043,260 +1665,545 @@ ${await item.file.text()}` });
         document.getElementById("editModal").classList.remove("hidden");
         refreshIcons();
       }
+      function closeEditModal() { document.getElementById("editModal").classList.add("hidden"); }
 
-      function closeEditModal() {
-        document.getElementById("editModal").classList.add("hidden");
+      function renderSettingsMembers() {
+        const list = document.getElementById("settingsMembersList");
+        list.innerHTML = "";
+        if (state.members.length === 0) {
+          list.innerHTML = '<p class="text-[11px] text-[#9c8480] py-1">目前尚未新增任何成員標籤，可在下方輸入名稱自由新增。</p>';
+        }
+        state.members.forEach((m) => {
+          const row = document.createElement("div");
+          row.className = "flex items-center gap-2";
+          row.innerHTML = `
+            <input type="color" data-member-color="${m.id}" value="${escapeHtml(m.color)}" class="w-8 h-8 rounded-full border border-[#eed4da] bg-white p-0.5 cursor-pointer shrink-0" />
+            <input type="text" maxlength="12" data-member-name="${m.id}" value="${escapeHtml(m.name)}" class="input-pill flex-1 rounded-full px-3 py-1.5 text-xs" />
+            <button type="button" data-member-del="${m.id}" class="w-8 h-8 rounded-full text-[#a68c89] hover:bg-[#ffe9ee] hover:text-[#d94a6a] flex items-center justify-center shrink-0"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>`;
+          list.appendChild(row);
+        });
+        refreshIcons();
       }
 
-      // --------- Bind Events ---------
-      function bindEvents() {
-        document.getElementById("btnScrollTop").addEventListener("click", () => {
-          setMainTab("schedule", true);
-        });
+      function addMember(name, color) {
+        const clean = name.trim();
+        if (!clean) { showToast("請先輸入名稱"); return null; }
+        const m = { id: uid("m"), name: clean, color: color || COLOR_PALETTE[state.members.length % COLOR_PALETTE.length] };
+        state.members.push(m);
+        saveState();
+        renderAll();
+        renderSettingsMembers();
+        showToast(`已新增成員標籤「${clean}」`);
+        return m;
+      }
 
-        document.querySelectorAll(".main-tab-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            setMainTab(btn.getAttribute("data-main-tab"), true);
+      // --------- Upload Queue & Compression ---------
+      function fetchWithTimeout(url, options, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        return fetch(url, { ...(options || {}), signal: controller.signal }).finally(() => clearTimeout(timer));
+      }
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(String(r.result || "").split(",")[1] || "");
+          r.onerror = reject;
+          r.readAsDataURL(file);
+        });
+      }
+      function compressImageToBase64(file, maxDim = 1200, quality = 0.8) {
+        return new Promise((resolve) => {
+          if (!file.type.startsWith("image/")) {
+            fileToBase64(file).then((b64) => resolve({ b64, mimeType: file.type || "application/octet-stream" }));
+            return;
+          }
+          const img = new Image();
+          const url = URL.createObjectURL(file);
+          img.onload = () => {
+            try {
+              let { width, height } = img;
+              if (width > maxDim || height > maxDim) {
+                const ratio = Math.min(maxDim / width, maxDim / height);
+                width = Math.round(width * ratio);
+                height = Math.round(height * ratio);
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width; canvas.height = height;
+              canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+              const dataUrl = canvas.toDataURL("image/jpeg", quality);
+              URL.revokeObjectURL(url);
+              resolve({ b64: dataUrl.split(",")[1] || "", mimeType: "image/jpeg" });
+            } catch {
+              URL.revokeObjectURL(url);
+              fileToBase64(file).then((b64) => resolve({ b64, mimeType: file.type || "image/jpeg" }));
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            fileToBase64(file).then((b64) => resolve({ b64, mimeType: file.type || "image/jpeg" }));
+          };
+          img.src = url;
+        });
+      }
+
+      function addFilesToQueue(fileList) {
+        const files = Array.from(fileList || []);
+        files.forEach((file) => {
+          uploadQueue.push({
+            id: uid("f"), name: file.name, type: file.type || "", size: file.size, file, memberId: "",
+            previewUrl: file.type.startsWith("image/") ? URL.createObjectURL(file) : null
           });
         });
+        renderUploadQueue();
+        if (files.length > 0) showToast(`已加入 ${files.length} 個檔案，可先指定成員再按「整理成行程表」`);
+      }
+
+      function renderPasteMemberSelector() {
+        const row = document.getElementById("pasteMemberRow");
+        if (!row) return;
+        if (pasteSelectedMemberId && !state.members.some((m) => m.id === pasteSelectedMemberId)) {
+          pasteSelectedMemberId = "";
+        }
+        if (state.members.length === 0) {
+          row.innerHTML = `<div class="flex items-center justify-between gap-2 px-1">
+            <span class="text-[11px] text-[#9c8480]">尚未建立成員名稱</span>
+            <button type="button" data-quick-open-settings="1" class="text-[11px] font-bold text-[#d95d7e] hover:underline">+ 去新增成員</button>
+          </div>`;
+          return;
+        }
+        const opts = state.members
+          .map((m) => `<option value="${escapeHtml(m.id)}" ${pasteSelectedMemberId === m.id ? "selected" : ""}>${escapeHtml(m.name)}</option>`)
+          .join("");
+        row.innerHTML = `<div class="flex items-center gap-2 rounded-2xl bg-[#fff8fa] border border-[#f0dce1] px-3 py-2">
+          <span class="text-[11px] font-semibold text-[#826f6c] shrink-0">這是誰的：</span>
+          <select id="pasteMemberSelect" class="input-pill flex-1 rounded-full px-2.5 py-1 text-[11px] font-bold bg-white">
+            <option value="" ${!pasteSelectedMemberId ? "selected" : ""}>未指定（自動判斷）</option>
+            ${opts}
+          </select>
+        </div>`;
+      }
+
+      function renderUploadQueue() {
+        const wrap = document.getElementById("uploadQueueWrap");
+        const list = document.getElementById("uploadQueueList");
+        if (uploadQueue.length === 0) { wrap.classList.add("hidden"); list.innerHTML = ""; return; }
+        wrap.classList.remove("hidden");
+        document.getElementById("uploadQueueCount").textContent = `已加入 ${uploadQueue.length} 個檔案`;
+        list.innerHTML = "";
+        uploadQueue.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "flex flex-col gap-2 p-2.5 rounded-2xl bg-[#fff8fa] border border-[#f0dce1]";
+          const thumb = item.previewUrl
+            ? `<img src="${item.previewUrl}" alt="" class="w-10 h-10 rounded-xl object-cover shrink-0 border border-[#f0d8de]" />`
+            : `<div class="w-10 h-10 rounded-xl bg-[#fff0f4] text-[#d95d7e] flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></div>`;
+          const memberOpts = state.members.map((m) => `<option value="${escapeHtml(m.id)}" ${item.memberId === m.id ? "selected" : ""}>${escapeHtml(m.name)}</option>`).join("");
+          const selHtml = state.members.length > 0
+            ? `<div class="flex items-center gap-2 pl-0.5"><span class="text-[11px] font-semibold text-[#826f6c] shrink-0">這是誰的：</span><select data-file-member="${item.id}" class="input-pill flex-1 rounded-full px-2.5 py-1 text-[11px] font-bold bg-white"><option value="" ${!item.memberId ? "selected" : ""}>未指定（自動判斷）</option>${memberOpts}</select></div>`
+            : `<div class="flex items-center justify-between gap-2 pl-0.5"><span class="text-[11px] text-[#9c8480]">尚未建立成員名稱</span><button type="button" data-quick-open-settings="1" class="text-[11px] font-bold text-[#d95d7e] hover:underline">+ 去新增成員</button></div>`;
+          row.innerHTML = `<div class="flex items-center gap-2.5">${thumb}<div class="min-w-0 flex-1"><p class="text-xs font-semibold truncate">${escapeHtml(item.name)}</p><p class="text-[10px] text-[#9c8480]">${(item.size / 1024).toFixed(1)} KB</p></div><button type="button" data-remove-file="${item.id}" class="w-7 h-7 rounded-full hover:bg-[#ffe4ec] text-[#9c8480] hover:text-[#d95d7e] flex items-center justify-center shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></div>${selHtml}`;
+          list.appendChild(row);
+        });
+        refreshIcons();
+      }
+
+      function setAiStatus(kind, htmlMsg) {
+        const box = document.getElementById("aiStatusBox");
+        box.classList.remove("hidden");
+        box.className = "rounded-2xl p-3 text-xs leading-relaxed border " + (
+          kind === "error" ? "bg-[#fff1f3] border-[#f6b8c4] text-[#b43c59]"
+          : kind === "warn" ? "bg-[#fff9e8] border-[#f3d997] text-[#7c5815]"
+          : "bg-[#edf8f4] border-[#b7dfd2] text-[#266954]"
+        );
+        box.innerHTML = htmlMsg;
+        refreshIcons();
+      }
+
+      async function getAvailableFlashModels(apiKey) {
+        const defaults = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-lite-latest", "gemini-flash-latest"];
+        try {
+          const resp = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`, {}, 5000);
+          if (!resp.ok) return defaults;
+          const data = await resp.json();
+          const cands = (data.models || [])
+            .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+            .map((m) => String(m.name || "").replace(/^models\//, ""))
+            .filter((n) => /gemini/i.test(n) && /flash/i.test(n) && !/tts|image|audio|exp|embed|2\.0|2\.5/i.test(n));
+          if (cands.length === 0) return defaults;
+          cands.sort((a, b) => {
+            const rank = (x) => x === "gemini-3.5-flash-lite" ? 1000 : x === "gemini-3.8-flash" ? 999 : x.includes("flash-lite") ? 900 : 800;
+            const d = rank(b) - rank(a);
+            if (d !== 0) return d;
+            return parseFloat((b.match(/(\d+(?:\.\d+)?)/) || [0, "0"])[1]) - parseFloat((a.match(/(\d+(?:\.\d+)?)/) || [0, "0"])[1]);
+          });
+          return Array.from(new Set([...cands.slice(0, 3), ...defaults])).slice(0, 4);
+        } catch {
+          return defaults;
+        }
+      }
+
+      async function callGeminiParse(apiKey, textContent, files, onProgress) {
+        if (onProgress) onProgress("正在準備檔案與壓縮圖片…");
+        const memberGuide = state.members.length > 0 ? state.members.map((m) => `${m.name}（id: "${m.id}"）`).join("、") : "目前未設定成員，kid 請填寫空字串";
+        const parts = [{
+          text: `請快速分析以下通知單、課表、海報、截圖或 PDF，抽出所有行程並回傳純 JSON 陣列（勿加 markdown 標記）。
+今天日期是 ${TODAY_STR}。
+規則：
+1. 若只有月/日且月份早於本月，年份自動推算為明年。
+2. 連續多天或「每週幾（起迄期間內）」請展開為每一天一筆。
+3. 成員標籤：${memberGuide}。沒指定時 kid 填 ""。
+4. 時段細項、費用、開班條件、名額上限、注意事項請整理進 notes，並且「每一項獨立換行（使用 \\n 分隔）」。
+5. 若有起迄時間（例如 13:00-16:30），務必同時填入 time 與 endTime；若無結束時間 endTime 填 ""。
+格式：[{"date":"YYYY-MM-DD","time":"HH:MM","endTime":"HH:MM","title":"行程標題","kid":"","location":"","notes":""}]
+${textContent ? `\n${pasteSelectedMemberId && getMemberById(pasteSelectedMemberId) ? `（以下補充文字的行程明確屬於「${getMemberById(pasteSelectedMemberId).name}」，請將 kid 填寫為 "${pasteSelectedMemberId}"）\n` : ""}補充文字：\n${textContent}` : ""}`
+        }];
+
+        for (const item of files) {
+          const chosenMem = item.memberId ? getMemberById(item.memberId) : null;
+          if (chosenMem) {
+            parts.push({ text: `\n（檔案「${item.name}」的行程明確屬於「${chosenMem.name}」，請將 kid 填寫為 "${chosenMem.id}"）` });
+          }
+          if (item.type.startsWith("image/")) {
+            const { b64, mimeType } = await compressImageToBase64(item.file, 1200, 0.82);
+            parts.push({ inlineData: { mimeType, data: b64 } });
+          } else if (item.type === "application/pdf" || item.name.toLowerCase().endsWith(".pdf")) {
+            parts.push({ inlineData: { mimeType: "application/pdf", data: await fileToBase64(item.file) } });
+          } else if (item.type.startsWith("text/") || item.name.toLowerCase().endsWith(".txt")) {
+            parts.push({ text: `\n檔案 ${item.name} 內容：\n${await item.file.text()}` });
+          }
+        }
+
+        if (onProgress) onProgress("正在尋找最快的 AI 模型…");
+        const models = await getAvailableFlashModels(apiKey);
+        let lastErr = null;
+        for (let idx = 0; idx < models.length; idx++) {
+          const model = models[idx];
+          if (onProgress) onProgress(`正在用 ${model} 辨識…（${idx + 1}/${models.length}，最多 15 秒）`);
+          try {
+            const resp = await fetchWithTimeout(
+              `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json", temperature: 0.1 } })
+              },
+              15000
+            );
+            if (!resp.ok) {
+              const errData = await resp.json().catch(() => ({}));
+              throw new Error(errData?.error?.message || `HTTP ${resp.status}`);
+            }
+            const data = await resp.json();
+            const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
+            const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim());
+            if (Array.isArray(parsed)) return { events: parsed, model };
+            throw new Error("AI 回傳格式無法解析為行程清單");
+          } catch (e) {
+            const msg = e?.message ? String(e.message) : "";
+            const suggested = msg.match(/use\s+models\/([a-zA-Z0-9._-]+)/i);
+            if (suggested && suggested[1] && !models.includes(suggested[1])) models.splice(idx + 1, 0, suggested[1]);
+            lastErr = e?.name === "AbortError" ? new Error(`${model} 連線逾時（超過 15 秒）`) : e;
+          }
+        }
+        throw lastErr || new Error("AI 服務目前忙碌，請稍後再試");
+      }
+
+      async function handleOrganizeAi() {
+        const pasteText = document.getElementById("pasteInput").value.trim();
+        const btn = document.getElementById("btnOrganizeAi");
+        if (uploadQueue.length === 0 && !pasteText) {
+          document.getElementById("pasteAreaWrap").classList.remove("hidden");
+          setAiStatus("warn", "請先選擇照片、PDF、拍照，或在上方貼上通知單文字，再按「整理成行程表」。");
+          return;
+        }
+        btn.disabled = true;
+        btn.innerHTML = '<i data-lucide="loader-circle" class="w-4 h-4 spin-slow"></i><span>正在智慧整理中...</span>';
+        refreshIcons();
+        try {
+          if (state.apiKey && state.apiKey.trim()) {
+            const { events: aiEvents, model } = await callGeminiParse(
+              state.apiKey.trim(), pasteText, uploadQueue,
+              (msg) => setAiStatus("warn", `<span class="inline-flex items-center gap-1.5"><i data-lucide="loader-circle" class="w-3.5 h-3.5 spin-slow"></i>${escapeHtml(msg)}</span>`)
+            );
+            const allSources = [
+              ...uploadQueue.map((f) => f.memberId),
+              ...(pasteText ? [pasteSelectedMemberId] : [])
+            ];
+            const selectedIds = Array.from(new Set(allSources.filter(Boolean)));
+            const uniformId = selectedIds.length === 1 && allSources.length > 0 && allSources.every((id) => id === selectedIds[0]) ? selectedIds[0] : "";
+            const normalized = aiEvents.filter((e) => e && e.date && e.title).map((e) => ({
+              id: uid(),
+              date: String(e.date).slice(0, 10),
+              time: e.time ? String(e.time).slice(0, 5) : "09:00",
+              endTime: e.endTime ? String(e.endTime).slice(0, 5) : "",
+              title: String(e.title),
+              kid: uniformId || (state.members.some((m) => m.id === e.kid) ? e.kid : ""),
+              location: e.location ? String(e.location) : "",
+              notes: e.notes ? String(e.notes) : "",
+              done: false
+            }));
+            if (normalized.length === 0) {
+              setAiStatus("warn", "AI 沒有辨識出明確日期與行程，請確認圖片清晰度或手動新增。");
+            } else {
+              state.events.push(...normalized);
+              const firstDt = new Date(normalized[0].date + "T00:00:00");
+              if (!isNaN(firstDt.getTime())) { state.year = firstDt.getFullYear(); state.month = firstDt.getMonth(); }
+              state.selectedDate = null;
+              uploadQueue = [];
+              document.getElementById("pasteInput").value = "";
+              pasteSelectedMemberId = "";
+              renderUploadQueue();
+              saveState();
+              renderAll();
+              setAiStatus("ok", `<div class="flex flex-wrap items-center justify-between gap-2"><span>已透過 <strong>${model}</strong> 成功整理 <strong>${normalized.length} 筆行程</strong>！</span><button type="button" onclick="window.__goScheduleTab()" class="px-3 py-1 rounded-full bg-[#2f7a64] text-white font-bold text-[11px]">查看日曆 →</button></div>`);
+              showToast(`已新增 ${normalized.length} 筆 AI 整理行程`);
+            }
+          } else {
+            setAiStatus("warn", "目前尚未填入 Gemini API Key，請到右上角「設定」填入 API Key 後即可自動辨識圖片／PDF 與智慧排程。");
+          }
+        } catch (err) {
+          setAiStatus("error", `AI 整理失敗：${escapeHtml(err.message || "網路錯誤")}。`);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i id="aiBtnIcon" data-lucide="sparkles" class="w-4 h-4"></i><span id="aiBtnLabel">整理成行程表</span>';
+          refreshIcons();
+        }
+      }
+
+      function exportIcs() {
+        if (state.events.length === 0) { showToast("目前沒有可匯出的行程"); return; }
+        const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HomeCalendarApp//ZH-TW", "CALSCALE:GREGORIAN", `X-WR-CALNAME:Home Calendar`];
+        state.events.forEach((evt) => {
+          const dClean = evt.date.replace(/-/g, "");
+          const tParts = (evt.time || "09:00").split(":");
+          const sh = pad2(parseInt(tParts[0] || "9", 10)), sm = pad2(parseInt(tParts[1] || "0", 10));
+          const eParts = evt.endTime ? evt.endTime.split(":") : null;
+          const eh = eParts ? pad2(parseInt(eParts[0] || sh, 10)) : pad2(Math.min(23, parseInt(sh, 10) + 1));
+          const em = eParts ? pad2(parseInt(eParts[1] || "0", 10)) : sm;
+          const mName = getMemberById(evt.kid)?.name || "";
+          lines.push("BEGIN:VEVENT", `UID:${evt.id}@home-calendar`, `DTSTART:${dClean}T${sh}${sm}00`, `DTEND:${dClean}T${eh}${em}00`, `SUMMARY:${mName ? "[" + mName + "] " : ""}${evt.title}`);
+          if (evt.location) lines.push(`LOCATION:${evt.location}`);
+          if (evt.notes) lines.push(`DESCRIPTION:${evt.notes.replace(/\n/g, "\\n")}`);
+          lines.push("END:VEVENT");
+        });
+        lines.push("END:VCALENDAR");
+        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "Home_Calendar.ics"; a.click();
+        URL.revokeObjectURL(url);
+        showToast("已下載 .ics 檔，可匯入 Google 或 Apple 行事曆");
+      }
+
+      function handleListAction(e) {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        const id = btn.getAttribute("data-id");
+        if (action === "toggle") {
+          const target = state.events.find((x) => x.id === id);
+          if (target) {
+            target.done = !target.done;
+            saveState(); renderAll();
+            if (!document.getElementById("dayDetailModal").classList.contains("hidden")) openDayDetailModal(activeDetailDate);
+            showToast(target.done ? "已移至「已完成」區" : "已還原回待辦清單");
+          }
+        } else if (action === "edit") {
+          closeDayDetailModal();
+          openEditModal(id);
+        } else if (action === "delete") {
+          state.events = state.events.filter((x) => x.id !== id);
+          saveState(); renderAll();
+          if (!document.getElementById("dayDetailModal").classList.contains("hidden")) openDayDetailModal(activeDetailDate);
+          showToast("已刪除行程");
+        }
+      }
+
+      function openConfirm(title, sub, onYes) {
+        document.getElementById("confirmModalTitle").textContent = title;
+        document.getElementById("confirmModalSub").textContent = sub;
+        confirmAction = onYes;
+        document.getElementById("confirmModal").classList.remove("hidden");
+        refreshIcons();
+      }
+
+      function bindEvents() {
+        document.getElementById("btnScrollTop").addEventListener("click", () => setMainTab("schedule", true));
+        document.querySelectorAll(".main-tab-btn").forEach((b) => b.addEventListener("click", () => setMainTab(b.getAttribute("data-main-tab"), true)));
+        document.getElementById("btnToggleDisplayMenu").addEventListener("click", () => document.getElementById("displayMenuBar").classList.toggle("hidden"));
 
         document.getElementById("btnPickPhotos").addEventListener("click", () => document.getElementById("inputPhotos").click());
         document.getElementById("btnPickFiles").addEventListener("click", () => document.getElementById("inputFiles").click());
         document.getElementById("btnCamera").addEventListener("click", () => document.getElementById("inputCamera").click());
-
         ["inputPhotos", "inputFiles", "inputCamera"].forEach((id) => {
-          document.getElementById(id).addEventListener("change", (e) => {
-            addFilesToQueue(e.target.files);
-            e.target.value = "";
-          });
+          document.getElementById(id).addEventListener("change", (e) => { addFilesToQueue(e.target.files); e.target.value = ""; });
         });
 
         document.getElementById("uploadQueueList").addEventListener("click", (e) => {
-          const openSetBtn = e.target.closest("[data-quick-open-settings]");
-          if (openSetBtn) {
-            document.getElementById("btnOpenSettings").click();
-            return;
-          }
+          if (e.target.closest("[data-quick-open-settings]")) { document.getElementById("btnOpenSettings").click(); return; }
           const btn = e.target.closest("[data-remove-file]");
           if (!btn) return;
           const rid = btn.getAttribute("data-remove-file");
           const target = uploadQueue.find((f) => f.id === rid);
-          if (target && target.previewUrl) URL.revokeObjectURL(target.previewUrl);
+          if (target?.previewUrl) URL.revokeObjectURL(target.previewUrl);
           uploadQueue = uploadQueue.filter((f) => f.id !== rid);
           renderUploadQueue();
         });
-
         document.getElementById("uploadQueueList").addEventListener("change", (e) => {
           const sel = e.target.closest("select[data-file-member]");
           if (!sel) return;
-          const fid = sel.getAttribute("data-file-member");
-          const target = uploadQueue.find((f) => f.id === fid);
+          const target = uploadQueue.find((f) => f.id === sel.getAttribute("data-file-member"));
           if (target) target.memberId = sel.value || "";
         });
-
         document.getElementById("btnClearQueue").addEventListener("click", () => {
           uploadQueue.forEach((f) => { if (f.previewUrl) URL.revokeObjectURL(f.previewUrl); });
-          uploadQueue = [];
-          renderUploadQueue();
+          uploadQueue = []; renderUploadQueue();
         });
 
-        // Inline add member right below pills
         document.getElementById("btnConfirmInlineMember").addEventListener("click", () => {
-          const input = document.getElementById("inlineMemberName");
-          const created = addMember(input.value);
-          if (created) {
-            input.value = "";
-            formSelectedKid = created.id;
-            document.getElementById("inlineAddMemberWrap").classList.add("hidden");
-            renderAll();
+          const inp = document.getElementById("inlineMemberName");
+          const m = addMember(inp.value);
+          if (m) { inp.value = ""; formSelectedKid = m.id; document.getElementById("inlineAddMemberWrap").classList.add("hidden"); renderAll(); }
+        });
+        document.getElementById("inlineMemberName").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); document.getElementById("btnConfirmInlineMember").click(); } });
+        document.getElementById("btnCancelInlineMember").addEventListener("click", () => { document.getElementById("inlineAddMemberWrap").classList.add("hidden"); });
+
+        document.getElementById("pasteMemberRow").addEventListener("change", (e) => {
+          if (e.target.id === "pasteMemberSelect") {
+            pasteSelectedMemberId = e.target.value || "";
           }
         });
-        document.getElementById("inlineMemberName").addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            document.getElementById("btnConfirmInlineMember").click();
+        document.getElementById("pasteMemberRow").addEventListener("click", (e) => {
+          if (e.target.closest("[data-quick-open-settings]")) {
+            document.getElementById("btnOpenSettings").click();
           }
-        });
-        document.getElementById("btnCancelInlineMember").addEventListener("click", () => {
-          document.getElementById("inlineAddMemberWrap").classList.add("hidden");
-          document.getElementById("inlineMemberName").value = "";
         });
 
         document.getElementById("btnTogglePaste").addEventListener("click", () => {
-          const wrap = document.getElementById("pasteAreaWrap");
-          const chev = document.getElementById("pasteChevron");
-          const hidden = wrap.classList.toggle("hidden");
-          chev.style.transform = hidden ? "" : "rotate(180deg)";
+          const hidden = document.getElementById("pasteAreaWrap").classList.toggle("hidden");
+          document.getElementById("pasteChevron").style.transform = hidden ? "" : "rotate(180deg)";
         });
-
         document.getElementById("btnLoadSampleText").addEventListener("click", () => {
-          const m1 = state.members[0]?.name ? state.members[0].name + " " : "";
-          const m2 = state.members[1]?.name ? state.members[1].name + " " : m1;
-          document.getElementById("pasteInput").value =
-            `12/8-12/10 08:30 ${m1}學校科展專題營 地點：學校自然教室 注意：攜帶筆記本、色鉛筆與水壺\n` +
-            `12/11 16:00 ${m2}律動體能體驗課 地點：社區活動中心 注意：穿好活動的運動鞋、帶毛巾\n` +
-            `12/12 10:30 冬季親子市集與繪本時間 地點：中壢圖書館廣場 注意：記得帶環保袋與水壺`;
-          showToast("已代入範例文字，點「整理成行程表」看看效果！");
+          document.getElementById("pasteInput").value = "2027/1/1到2027/1/31 每週二 16:00-17:30 英文課 注意：帶課本與作業\n2027/1/1到2027/1/31 每週六 14:00-16:00 籃球訓練 注意：帶水壺、毛巾";
         });
-
         document.getElementById("btnOrganizeAi").addEventListener("click", handleOrganizeAi);
 
         document.getElementById("btnToggleManual").addEventListener("click", () => {
-          const form = document.getElementById("manualForm");
-          const chev = document.getElementById("manualChevron");
-          const hidden = form.classList.toggle("hidden");
-          chev.style.transform = hidden ? "rotate(180deg)" : "";
+          const hidden = document.getElementById("manualForm").classList.toggle("hidden");
+          document.getElementById("manualChevron").style.transform = hidden ? "rotate(180deg)" : "";
+        });
+
+        // Recurrence controls listeners
+        ["inputRepeat", "inputStartDate", "inputRepeatUntil"].forEach((id) => {
+          document.getElementById(id).addEventListener("change", () => {
+            if (id === "inputStartDate") {
+              const dt = new Date(document.getElementById("inputStartDate").value + "T00:00:00");
+              if (!isNaN(dt.getTime()) && repeatWeekdays.size <= 1) { repeatWeekdays = new Set([dt.getDay()]); }
+            }
+            renderRepeatControls();
+          });
         });
 
         document.getElementById("manualForm").addEventListener("submit", (e) => {
           e.preventDefault();
           const startDate = document.getElementById("inputStartDate").value;
           const endDate = document.getElementById("inputEndDate").value;
+          const repeatType = document.getElementById("inputRepeat").value;
+          const repeatUntil = document.getElementById("inputRepeatUntil").value;
           const time = document.getElementById("inputTime").value || "09:00";
           const endTime = document.getElementById("inputEndTime").value || "";
           const title = document.getElementById("inputTitle").value.trim();
           const location = document.getElementById("inputLocation").value.trim();
           const notes = document.getElementById("inputNotes").value.trim();
-
           if (!startDate || !title) return;
-          const dates = expandDateRange(startDate, endDate);
+
+          const dates = generateRecurrenceDates(startDate, endDate, repeatType, repeatUntil);
+          const seriesId = dates.length > 1 && repeatType !== "none" ? uid("ser") : "";
           dates.forEach((d, idx) => {
             state.events.push({
               id: uid(),
               date: d,
               time,
               endTime,
-              title: dates.length > 1 ? `${title}（第${idx + 1}天）` : title,
+              title: (repeatType === "none" && dates.length > 1) ? `${title}（第${idx + 1}天）` : title,
               kid: formSelectedKid,
               location,
               notes,
-              done: false
+              done: false,
+              seriesId
             });
           });
-
           const firstDt = new Date(startDate + "T00:00:00");
-          if (!isNaN(firstDt.getTime())) {
-            state.year = firstDt.getFullYear();
-            state.month = firstDt.getMonth();
-          }
+          if (!isNaN(firstDt.getTime())) { state.year = firstDt.getFullYear(); state.month = firstDt.getMonth(); }
           state.selectedDate = null;
           document.getElementById("inputTitle").value = "";
           document.getElementById("inputLocation").value = "";
           document.getElementById("inputNotes").value = "";
           document.getElementById("inputEndDate").value = "";
           document.getElementById("inputEndTime").value = "";
+          document.getElementById("inputRepeat").value = "none";
+          repeatWeekdays.clear();
+          renderRepeatControls();
           saveState();
           renderAll();
-          showToast(dates.length > 1 ? `已新增連續 ${dates.length} 天的課程行程！` : "已新增 1 筆行程！");
+          showToast(dates.length > 1 ? `已新增 ${dates.length} 筆重複／區間行程！` : "已新增 1 筆行程！");
         });
 
         document.querySelectorAll(".view-tab").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.viewMode = btn.getAttribute("data-view");
-            renderViewTabs();
-          });
+          btn.addEventListener("click", () => { state.viewMode = btn.getAttribute("data-view"); saveState(); renderViewTabs(); });
         });
-
-        document.getElementById("btnPrevMonth").addEventListener("click", () => {
-          state.month--;
-          if (state.month < 0) { state.month = 11; state.year--; }
-          renderCalendar();
-        });
-        document.getElementById("btnNextMonth").addEventListener("click", () => {
-          state.month++;
-          if (state.month > 11) { state.month = 0; state.year++; }
-          renderCalendar();
-        });
+        document.getElementById("btnPrevMonth").addEventListener("click", () => { state.month--; if (state.month < 0) { state.month = 11; state.year--; } saveState(); renderCalendar(); });
+        document.getElementById("btnNextMonth").addEventListener("click", () => { state.month++; if (state.month > 11) { state.month = 0; state.year++; } saveState(); renderCalendar(); });
         document.getElementById("btnGoToday").addEventListener("click", () => {
-          state.year = 2026;
-          state.month = 11;
-          state.selectedDate = TODAY_STR;
-          renderAll();
+          const n = new Date(); state.year = n.getFullYear(); state.month = n.getMonth(); state.selectedDate = TODAY_STR; saveState(); renderAll();
         });
+        document.getElementById("btnShowAllDates").addEventListener("click", () => { state.selectedDate = null; renderAll(); });
 
-        document.getElementById("btnShowAllDates").addEventListener("click", () => {
-          state.selectedDate = null;
-          renderAll();
+        document.getElementById("itineraryList").addEventListener("click", handleListAction);
+        document.getElementById("dayDetailBody").addEventListener("click", handleListAction);
+        document.getElementById("archiveList").addEventListener("click", handleListAction);
+
+        // Archive toggle & tabs
+        document.getElementById("btnToggleArchive").addEventListener("click", () => {
+          const hidden = document.getElementById("archiveBody").classList.toggle("hidden");
+          document.getElementById("archiveChevron").style.transform = hidden ? "" : "rotate(180deg)";
         });
-
-        document.getElementById("itineraryList").addEventListener("click", (e) => {
-          const btn = e.target.closest("button[data-action]");
-          if (!btn) return;
-          const action = btn.getAttribute("data-action");
-          const id = btn.getAttribute("data-id");
-          if (action === "toggle") {
-            const target = state.events.find((x) => x.id === id);
-            if (target) {
-              target.done = !target.done;
-              saveState();
-              renderAll();
+        document.querySelectorAll(".archive-tab").forEach((btn) => {
+          btn.addEventListener("click", () => { state.archiveTab = btn.getAttribute("data-archive-tab"); renderAll(); });
+        });
+        document.getElementById("btnClearArchiveTab").addEventListener("click", () => {
+          const isDone = state.archiveTab === "done";
+          openConfirm(
+            isDone ? "清除所有「已完成」行程？" : "清除所有「已過期」行程？",
+            "清除後無法復原，其他待辦行程不會受影響。",
+            () => {
+              state.events = state.events.filter((e) => isDone ? !e.done : (e.done || e.date >= TODAY_STR));
+              saveState(); renderAll(); showToast("已清除該區行程");
             }
-          } else if (action === "edit") {
-            openEditModal(id);
-          } else if (action === "delete") {
-            state.events = state.events.filter((x) => x.id !== id);
-            saveState();
-            renderAll();
-            showToast("已刪除這筆行程");
-          }
+          );
         });
 
-        // Day Detail Modal listeners
+        // Day Detail Modal
         document.getElementById("btnCloseDayDetail").addEventListener("click", closeDayDetailModal);
         document.getElementById("btnCloseDayDetailFooter").addEventListener("click", closeDayDetailModal);
-        document.getElementById("dayDetailModal").addEventListener("click", (e) => {
-          if (e.target.id === "dayDetailModal") closeDayDetailModal();
-        });
+        document.getElementById("dayDetailModal").addEventListener("click", (e) => { if (e.target.id === "dayDetailModal") closeDayDetailModal(); });
         document.getElementById("btnAddOnThisDay").addEventListener("click", () => {
-          if (activeDetailDate) {
-            document.getElementById("inputStartDate").value = activeDetailDate;
-          }
+          if (activeDetailDate) document.getElementById("inputStartDate").value = activeDetailDate;
           closeDayDetailModal();
           setMainTab("upload", true);
-        });
-        document.getElementById("dayDetailBody").addEventListener("click", (e) => {
-          const btn = e.target.closest("button[data-detail-action]");
-          if (!btn) return;
-          const action = btn.getAttribute("data-detail-action");
-          const id = btn.getAttribute("data-id");
-          if (action === "toggle") {
-            const target = state.events.find((x) => x.id === id);
-            if (target) {
-              target.done = !target.done;
-              saveState();
-              renderAll();
-              openDayDetailModal(activeDetailDate);
-            }
-          } else if (action === "edit") {
-            closeDayDetailModal();
-            openEditModal(id);
-          } else if (action === "delete") {
-            state.events = state.events.filter((x) => x.id !== id);
-            saveState();
-            renderAll();
-            openDayDetailModal(activeDetailDate);
-            showToast("已刪除這筆行程");
-          }
         });
 
         // Edit Modal
         document.getElementById("btnCloseEdit").addEventListener("click", closeEditModal);
         document.getElementById("btnCancelEdit").addEventListener("click", closeEditModal);
-        document.getElementById("editModal").addEventListener("click", (e) => {
-          if (e.target.id === "editModal") closeEditModal();
-        });
+        document.getElementById("editModal").addEventListener("click", (e) => { if (e.target.id === "editModal") closeEditModal(); });
         document.getElementById("btnDeleteFromEdit").addEventListener("click", () => {
           const id = document.getElementById("editId").value;
           state.events = state.events.filter((x) => x.id !== id);
-          closeEditModal();
-          saveState();
-          renderAll();
-          showToast("已刪除行程");
+          closeEditModal(); saveState(); renderAll(); showToast("已刪除行程");
         });
         document.getElementById("editForm").addEventListener("submit", (e) => {
           e.preventDefault();
-          const id = document.getElementById("editId").value;
-          const target = state.events.find((x) => x.id === id);
+          const target = state.events.find((x) => x.id === document.getElementById("editId").value);
           if (target) {
             target.date = document.getElementById("editDate").value;
             target.time = document.getElementById("editTime").value;
@@ -2305,129 +2212,73 @@ ${await item.file.text()}` });
             target.location = document.getElementById("editLocation").value.trim();
             target.notes = document.getElementById("editNotes").value.trim();
             target.kid = editSelectedKid;
-            saveState();
-            renderAll();
-            showToast("已更新行程");
+            saveState(); renderAll(); showToast("已更新行程");
           }
           closeEditModal();
         });
 
-        // Settings Modal
+        // Settings
         const openSettings = () => {
           document.getElementById("setPlanTitle").value = state.planTitle;
           document.getElementById("setApiKey").value = state.apiKey || "";
           document.getElementById("newMemberColor").value = COLOR_PALETTE[state.members.length % COLOR_PALETTE.length];
-          renderSettingsMembers();
-          applyBackground();
+          renderSettingsMembers(); applyBackground();
           document.getElementById("settingsModal").classList.remove("hidden");
           refreshIcons();
         };
         const closeSettings = () => document.getElementById("settingsModal").classList.add("hidden");
-
         document.getElementById("btnOpenSettings").addEventListener("click", openSettings);
         document.getElementById("btnEditPlanTitle").addEventListener("click", openSettings);
         document.getElementById("btnCloseSettings").addEventListener("click", closeSettings);
         document.getElementById("btnCancelSettings").addEventListener("click", closeSettings);
-        document.getElementById("settingsModal").addEventListener("click", (e) => {
-          if (e.target.id === "settingsModal") closeSettings();
-        });
+        document.getElementById("settingsModal").addEventListener("click", (e) => { if (e.target.id === "settingsModal") closeSettings(); });
 
-        // Background controls
-        document.getElementById("btnUploadBg").addEventListener("click", () => {
-          document.getElementById("inputBgFile").click();
-        });
-        document.getElementById("inputBgFile").addEventListener("change", (e) => {
+        document.getElementById("btnUploadBg").addEventListener("click", () => document.getElementById("inputBgFile").click());
+        document.getElementById("inputBgFile").addEventListener("change", async (e) => {
           const file = e.target.files?.[0];
           if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            state.customBgDataUrl = String(reader.result || "");
-            state.bgMode = "custom";
-            saveState();
-            applyBackground();
-            showToast("背景照片已更新！");
-          };
-          reader.readAsDataURL(file);
+          const { b64, mimeType } = await compressImageToBase64(file, 1280, 0.72);
+          const dataUrl = `data:${mimeType};base64,${b64}`;
+          state.customBgDataUrl = dataUrl; state.bgMode = "custom";
+          const bgOk = saveBgOnly(dataUrl); saveState(); applyBackground();
+          showToast(bgOk ? "背景照片已壓縮並安全儲存！" : "背景已套用（行程已安全獨立儲存）");
           e.target.value = "";
         });
         document.getElementById("btnUseDotsBg").addEventListener("click", () => {
-          state.bgMode = "dots";
-          saveState();
-          applyBackground();
-          showToast("已切換為水彩圓點背景");
+          state.bgMode = "dots"; state.customBgDataUrl = ""; saveBgOnly(""); saveState(); applyBackground(); showToast("已恢復水彩圓點背景");
         });
 
-        // Members manager inside Settings
         document.getElementById("btnAddMember").addEventListener("click", () => {
-          const nameInput = document.getElementById("newMemberName");
-          const colorInput = document.getElementById("newMemberColor");
-          const created = addMember(nameInput.value, colorInput.value);
-          if (created) {
-            nameInput.value = "";
-            colorInput.value = COLOR_PALETTE[state.members.length % COLOR_PALETTE.length];
-          }
+          const inp = document.getElementById("newMemberName");
+          if (addMember(inp.value, document.getElementById("newMemberColor").value)) inp.value = "";
         });
-        document.getElementById("newMemberName").addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            document.getElementById("btnAddMember").click();
-          }
-        });
+        document.getElementById("newMemberName").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); document.getElementById("btnAddMember").click(); } });
         document.getElementById("settingsMembersList").addEventListener("input", (e) => {
-          const nameId = e.target.getAttribute("data-member-name");
-          const colorId = e.target.getAttribute("data-member-color");
-          if (nameId) {
-            const m = state.members.find((x) => x.id === nameId);
-            if (m) {
-              m.name = e.target.value;
-              renderAll();
-            }
-          } else if (colorId) {
-            const m = state.members.find((x) => x.id === colorId);
-            if (m) {
-              m.color = e.target.value;
-              renderAll();
-            }
-          }
+          const nid = e.target.getAttribute("data-member-name"), cid = e.target.getAttribute("data-member-color");
+          if (nid) { const m = state.members.find((x) => x.id === nid); if (m) { m.name = e.target.value; renderAll(); } }
+          if (cid) { const m = state.members.find((x) => x.id === cid); if (m) { m.color = e.target.value; renderAll(); } }
         });
         document.getElementById("settingsMembersList").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-member-del]");
           if (!btn) return;
-          const delId = btn.getAttribute("data-member-del");
-          state.members = state.members.filter((m) => m.id !== delId);
-          saveState();
-          renderSettingsMembers();
-          renderAll();
-          showToast("已移除該成員標籤");
+          state.members = state.members.filter((m) => m.id !== btn.getAttribute("data-member-del"));
+          saveState(); renderSettingsMembers(); renderAll(); showToast("已移除該成員標籤");
         });
-
         document.getElementById("btnSaveSettings").addEventListener("click", () => {
-          state.planTitle = document.getElementById("setPlanTitle").value.trim() || "12 月家庭課程表";
+          state.planTitle = document.getElementById("setPlanTitle").value.trim() || "家庭行事曆";
           state.apiKey = document.getElementById("setApiKey").value.trim();
-          state.members.forEach((m) => {
-            if (!m.name || !m.name.trim()) m.name = "未命名";
-          });
-          saveState();
-          renderAll();
-          closeSettings();
-          showToast("設定已儲存");
+          state.members.forEach((m) => { if (!m.name || !m.name.trim()) m.name = "未命名"; });
+          saveState(); renderAll(); closeSettings(); showToast("設定已儲存");
         });
 
-        // Backup / Export / Clear / Demo
         document.getElementById("btnExportIcs").addEventListener("click", exportIcs);
         document.getElementById("btnExportJson").addEventListener("click", () => {
-          const blob = new Blob([JSON.stringify({ planTitle: state.planTitle, members: state.members, events: state.events }, null, 2)], { type: "application/json" });
+          const blob = new Blob([JSON.stringify({ planTitle: state.planTitle, members: state.members, events: state.events, displayPrefs: state.displayPrefs }, null, 2)], { type: "application/json" });
           const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "home_calendar_backup.json";
-          a.click();
-          URL.revokeObjectURL(url);
+          const a = document.createElement("a"); a.href = url; a.download = "home_calendar_backup.json"; a.click(); URL.revokeObjectURL(url);
           showToast("已匯出 JSON 備份");
         });
-        document.getElementById("btnImportJsonTrigger").addEventListener("click", () => {
-          document.getElementById("inputImportJson").click();
-        });
+        document.getElementById("btnImportJsonTrigger").addEventListener("click", () => document.getElementById("inputImportJson").click());
         document.getElementById("inputImportJson").addEventListener("change", async (e) => {
           const file = e.target.files?.[0];
           if (!file) return;
@@ -2437,43 +2288,31 @@ ${await item.file.text()}` });
               state.events = parsed.events;
               if (parsed.planTitle) state.planTitle = parsed.planTitle;
               if (Array.isArray(parsed.members)) state.members = parsed.members;
-              saveState();
-              renderAll();
-              closeSettings();
-              showToast(`已還原 ${state.events.length} 筆行程！`);
-            } else {
-              showToast("備份檔格式不正確");
-            }
-          } catch {
-            showToast("無法讀取備份檔");
-          }
+              if (parsed.displayPrefs) state.displayPrefs = { ...DEFAULT_DISPLAY_PREFS, ...parsed.displayPrefs };
+              saveState(); renderAll(); closeSettings(); showToast(`已還原 ${state.events.length} 筆行程！`);
+            } else showToast("備份檔格式不正確");
+          } catch { showToast("無法讀取備份檔"); }
           e.target.value = "";
         });
 
         document.getElementById("btnClearAll").addEventListener("click", () => {
-          document.getElementById("confirmModal").classList.remove("hidden");
-          refreshIcons();
+          openConfirm("確定要清空所有行程嗎？", "清空後可以重新上傳通知單或手動新增行程。", () => {
+            state.events = []; state.selectedDate = null; saveState(); renderAll(); showToast("已清空行程");
+          });
         });
-        document.getElementById("btnCancelClear").addEventListener("click", () => {
-          document.getElementById("confirmModal").classList.add("hidden");
-        });
-        document.getElementById("confirmModal").addEventListener("click", (e) => {
-          if (e.target.id === "confirmModal") document.getElementById("confirmModal").classList.add("hidden");
-        });
+        document.getElementById("btnCancelClear").addEventListener("click", () => document.getElementById("confirmModal").classList.add("hidden"));
+        document.getElementById("confirmModal").addEventListener("click", (e) => { if (e.target.id === "confirmModal") document.getElementById("confirmModal").classList.add("hidden"); });
         document.getElementById("btnConfirmClear").addEventListener("click", () => {
-          state.events = [];
-          state.selectedDate = null;
           document.getElementById("confirmModal").classList.add("hidden");
-          saveState();
-          renderAll();
-          showToast("已清空行程");
+          if (typeof confirmAction === "function") confirmAction();
+          confirmAction = null;
         });
-
       }
 
       window.__goScheduleTab = () => setMainTab("schedule", true);
-      document.getElementById("inputStartDate").value = "2026-12-01";
+      document.getElementById("inputStartDate").value = TODAY_STR;
       bindEvents();
+      renderRepeatControls();
       renderAll();
     })();
   </script>
